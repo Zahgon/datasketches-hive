@@ -16,11 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.quantiles;
 
 import java.util.Comparator;
-
 import org.apache.datasketches.common.ArrayOfItemsSerDe;
 import org.apache.datasketches.hive.common.BytesWritableHelper;
 import org.apache.datasketches.memory.Memory;
@@ -35,74 +33,54 @@ import org.apache.hadoop.io.BytesWritable;
 
 abstract class ItemsEvaluator<T> extends GenericUDAFEvaluator {
 
-  private final Class<T> clazz_;
-  private final Comparator<? super T> comparator_;
-  private final ArrayOfItemsSerDe<T> serDe_;
-  protected PrimitiveObjectInspector inputObjectInspector;
-  protected PrimitiveObjectInspector kObjectInspector;
+    private final Class<T> clazz_;
 
-  ItemsEvaluator(final Class<T> clazz, final Comparator<? super T> comparator, final ArrayOfItemsSerDe<T> serDe) {
-    this.clazz_ = clazz;
-    this.comparator_ = comparator;
-    this.serDe_ = serDe;
-  }
+    private final Comparator<? super T> comparator_;
 
-  @Override
-  public ObjectInspector init(final Mode mode, final ObjectInspector[] parameters) throws HiveException {
-    super.init(mode, parameters);
-    this.inputObjectInspector = (PrimitiveObjectInspector) parameters[0];
+    private final ArrayOfItemsSerDe<T> serDe_;
 
-    // Parameters:
-    // In PARTIAL1 and COMPLETE mode, the parameters are original data.
-    // In PARTIAL2 and FINAL mode, the parameters are partial aggregations.
-    if (mode == Mode.PARTIAL1 || mode == Mode.COMPLETE) {
-      if (parameters.length > 1) {
-        this.kObjectInspector = (PrimitiveObjectInspector) parameters[1];
-      }
+    protected PrimitiveObjectInspector inputObjectInspector;
+
+    protected PrimitiveObjectInspector kObjectInspector;
+
+    ItemsEvaluator(final Class<T> clazz, final Comparator<? super T> comparator, final ArrayOfItemsSerDe<T> serDe) {
+        this.clazz_ = clazz;
+        this.comparator_ = comparator;
+        this.serDe_ = serDe;
     }
 
-    return PrimitiveObjectInspectorFactory.getPrimitiveWritableObjectInspector(PrimitiveCategory.BINARY);
-  }
+    @Override
+    public ObjectInspector init(final Mode mode, final ObjectInspector[] parameters) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @SuppressWarnings("deprecation")
-  @Override
-  public void reset(final AggregationBuffer buf) throws HiveException {
-    @SuppressWarnings("unchecked")
-    final ItemsUnionState<T> state = (ItemsUnionState<T>) buf;
-    state.reset();
-  }
+    @SuppressWarnings("deprecation")
+    @Override
+    public void reset(final AggregationBuffer buf) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @SuppressWarnings("deprecation")
-  @Override
-  public Object terminatePartial(final AggregationBuffer buf) throws HiveException {
-    return terminate(buf);
-  }
+    @SuppressWarnings("deprecation")
+    @Override
+    public Object terminatePartial(final AggregationBuffer buf) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @SuppressWarnings("deprecation")
-  @Override
-  public void merge(final AggregationBuffer buf, final Object data) throws HiveException {
-    if (data == null) { return; }
-    @SuppressWarnings("unchecked")
-    final ItemsUnionState<T> state = (ItemsUnionState<T>) buf;
-    final Memory serializedSketch = BytesWritableHelper.wrapAsMemory(
-        (BytesWritable) this.inputObjectInspector.getPrimitiveWritableObject(data));
-    state.update(serializedSketch);
-  }
+    @SuppressWarnings("deprecation")
+    @Override
+    public void merge(final AggregationBuffer buf, final Object data) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @SuppressWarnings("deprecation")
-  @Override
-  public Object terminate(final AggregationBuffer buf) throws HiveException {
-    @SuppressWarnings("unchecked")
-    final ItemsUnionState<T> state = (ItemsUnionState<T>) buf;
-    final ItemsSketch<T> resultSketch = state.getResult();
-    if (resultSketch == null) { return null; }
-    return new BytesWritable(resultSketch.toByteArray(this.serDe_));
-  }
+    @SuppressWarnings("deprecation")
+    @Override
+    public Object terminate(final AggregationBuffer buf) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @SuppressWarnings("deprecation")
-  @Override
-  public AggregationBuffer getNewAggregationBuffer() throws HiveException {
-    return new ItemsUnionState<>(this.clazz_, this.comparator_, this.serDe_);
-  }
-
+    @SuppressWarnings("deprecation")
+    @Override
+    public AggregationBuffer getNewAggregationBuffer() throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

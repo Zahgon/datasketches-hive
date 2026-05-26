@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.kll;
 
 import java.util.ArrayList;
@@ -24,32 +23,19 @@ import java.util.List;
 
 final class Util {
 
-  static float[] objectsToPrimitives(final Float[] array) {
-    final float[] result = new float[array.length];
-    for (int i = 0; i < array.length; i++) {
-      result[i] = array[i];
+    static float[] objectsToPrimitives(final Float[] array) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return result;
-  }
 
-  static double[] objectsToPrimitives(final Double[] array) {
-    final double[] result = new double[array.length];
-    for (int i = 0; i < array.length; i++) {
-      result[i] = array[i];
+    static double[] objectsToPrimitives(final Double[] array) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return result;
-  }
 
-  static List<Float> primitivesToList(final float[] array) {
-    final List<Float> result = new ArrayList<>(array.length);
-    for (float item: array) { result.add(item); }
-    return result;
-  }
+    static List<Float> primitivesToList(final float[] array) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  static List<Double> primitivesToList(final double[] array) {
-    final List<Double> result = new ArrayList<>(array.length);
-    for (double item: array) { result.add(item); }
-    return result;
-  }
-
+    static List<Double> primitivesToList(final double[] array) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

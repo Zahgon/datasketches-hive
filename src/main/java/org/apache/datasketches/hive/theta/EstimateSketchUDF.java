@@ -16,11 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.theta;
 
 import static org.apache.datasketches.thetacommon.ThetaUtil.DEFAULT_UPDATE_SEED;
-
 import org.apache.datasketches.hive.common.BytesWritableHelper;
 import org.apache.datasketches.memory.Memory;
 import org.apache.datasketches.theta.Sketch;
@@ -31,44 +29,30 @@ import org.apache.hadoop.io.BytesWritable;
 /**
  * Hive estimate sketch udf. V4
  */
-@Description(
-    name = "estimateSketch",
-    value = "_FUNC_(sketch) - Return the estimate unique count of the given sketch",
-    extended = "The given sketch is a binary blob computed by other Theta Sketch UDFs")
+@Description(name = "estimateSketch", value = "_FUNC_(sketch) - Return the estimate unique count of the given sketch", extended = "The given sketch is a binary blob computed by other Theta Sketch UDFs")
 @SuppressWarnings("deprecation")
 public class EstimateSketchUDF extends UDF {
 
-  private static final int EMPTY_SKETCH_SIZE_BYTES = 8;
+    private static final int EMPTY_SKETCH_SIZE_BYTES = 8;
 
-  /**
-   * Returns the estimate unique count of sketch.
-   *
-   * @param binarySketch sketch to be estimated passed in as bytes writable.
-   * @return the estimate of unique count from given sketch.
-   */
-  public Double evaluate(final BytesWritable binarySketch) {
-    return evaluate(binarySketch, DEFAULT_UPDATE_SEED);
-  }
-
-  /**
-   * Returns the estimate unique count of sketch.
-   *
-   * @param binarySketch sketch to be estimated passed in as bytes writable.
-   * @param seed value used to build the sketch if different from the default
-   * @return the estimate of unique count from given sketch.
-   */
-  public Double evaluate(final BytesWritable binarySketch, final long seed) {
-    if (binarySketch == null) {
-      return 0.0;
+    /**
+     * Returns the estimate unique count of sketch.
+     *
+     * @param binarySketch sketch to be estimated passed in as bytes writable.
+     * @return the estimate of unique count from given sketch.
+     */
+    public Double evaluate(final BytesWritable binarySketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    final Memory serializedSketch = BytesWritableHelper.wrapAsMemory(binarySketch);
-
-    if (serializedSketch.getCapacity() <= EMPTY_SKETCH_SIZE_BYTES) {
-      return 0.0;
+    /**
+     * Returns the estimate unique count of sketch.
+     *
+     * @param binarySketch sketch to be estimated passed in as bytes writable.
+     * @param seed value used to build the sketch if different from the default
+     * @return the estimate of unique count from given sketch.
+     */
+    public Double evaluate(final BytesWritable binarySketch, final long seed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-    return Sketch.wrap(serializedSketch, seed).getEstimate();
-  }
-
 }

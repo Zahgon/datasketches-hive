@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.hll;
 
 import org.apache.datasketches.hll.HllSketch;
@@ -26,28 +25,27 @@ import org.apache.hadoop.hive.serde2.objectinspector.PrimitiveObjectInspector;
 
 abstract class State extends AbstractAggregationBuffer {
 
-  private int lgK_;
-  private TgtHllType type_;
+    private int lgK_;
 
-  void init(final int lgK, final TgtHllType type) {
-    this.lgK_ = lgK;
-    this.type_ = type;
-  }
+    private TgtHllType type_;
 
-  int getLgK() {
-    return this.lgK_;
-  }
+    void init(final int lgK, final TgtHllType type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  TgtHllType getType() {
-    return this.type_;
-  }
+    int getLgK() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  abstract boolean isInitialized();
+    TgtHllType getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  abstract void update(final Object data, final PrimitiveObjectInspector keyObjectInspector);
+    abstract boolean isInitialized();
 
-  abstract HllSketch getResult();
+    abstract void update(final Object data, final PrimitiveObjectInspector keyObjectInspector);
 
-  abstract void reset();
+    abstract HllSketch getResult();
 
+    abstract void reset();
 }

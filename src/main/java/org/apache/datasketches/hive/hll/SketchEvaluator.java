@@ -16,11 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.hll;
 
 import java.util.Arrays;
-
 import org.apache.datasketches.hive.common.BytesWritableHelper;
 import org.apache.datasketches.hll.HllSketch;
 import org.apache.datasketches.hll.TgtHllType;
@@ -33,71 +31,49 @@ import org.apache.hadoop.io.IntWritable;
 import org.apache.hadoop.io.Text;
 
 // This class implements functionality common to DataToSketch and UnionSketch
-
 abstract class SketchEvaluator extends GenericUDAFEvaluator {
 
-  static final int DEFAULT_LG_K = 12;
-  static final TgtHllType DEFAULT_HLL_TYPE = TgtHllType.HLL_4;
+    static final int DEFAULT_LG_K = 12;
 
-  protected static final String LG_K_FIELD = "lgK";
-  protected static final String HLL_TYPE_FIELD = "type";
-  protected static final String SKETCH_FIELD = "sketch";
+    static final TgtHllType DEFAULT_HLL_TYPE = TgtHllType.HLL_4;
 
-  protected PrimitiveObjectInspector inputInspector_;
-  protected PrimitiveObjectInspector lgKInspector_;
-  protected PrimitiveObjectInspector hllTypeInspector_;
-  protected StructObjectInspector intermediateInspector_;
+    protected static final String LG_K_FIELD = "lgK";
 
-  @Override
-  public Object terminatePartial(final @SuppressWarnings("deprecation") AggregationBuffer buf)
-      throws HiveException {
-    final State state = (State) buf;
-    final HllSketch intermediate = state.getResult();
-    if (intermediate == null) { return null; }
-    final byte[] bytes = intermediate.toCompactByteArray();
-    return Arrays.asList(
-      new IntWritable(state.getLgK()),
-      new Text(state.getType().toString()),
-      new BytesWritable(bytes)
-    );
-  }
+    protected static final String HLL_TYPE_FIELD = "type";
 
-  @Override
-  public void merge(final @SuppressWarnings("deprecation") AggregationBuffer buf, final Object data)
-      throws HiveException {
-    if (data == null) { return; }
-    final UnionState state = (UnionState) buf;
-    if (!state.isInitialized()) {
-      initializeState(state, data);
+    protected static final String SKETCH_FIELD = "sketch";
+
+    protected PrimitiveObjectInspector inputInspector_;
+
+    protected PrimitiveObjectInspector lgKInspector_;
+
+    protected PrimitiveObjectInspector hllTypeInspector_;
+
+    protected StructObjectInspector intermediateInspector_;
+
+    @Override
+    public Object terminatePartial(@SuppressWarnings("deprecation") final AggregationBuffer buf) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    final BytesWritable serializedSketch = (BytesWritable) this.intermediateInspector_.getStructFieldData(
-        data, this.intermediateInspector_.getStructFieldRef(SKETCH_FIELD));
-    state.update(HllSketch.wrap(BytesWritableHelper.wrapAsMemory(serializedSketch)));
-  }
 
-  private void initializeState(final UnionState state, final Object data) {
-    final int lgK = ((IntWritable) this.intermediateInspector_.getStructFieldData(
-        data, this.intermediateInspector_.getStructFieldRef(LG_K_FIELD))).get();
-    final TgtHllType type = TgtHllType.valueOf(((Text) this.intermediateInspector_.getStructFieldData(
-        data, this.intermediateInspector_.getStructFieldRef(HLL_TYPE_FIELD))).toString());
-    state.init(lgK, type);
-  }
+    @Override
+    public void merge(@SuppressWarnings("deprecation") final AggregationBuffer buf, final Object data) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public Object terminate(final @SuppressWarnings("deprecation") AggregationBuffer buf)
-      throws HiveException {
-    final State state = (State) buf;
-    if (state == null) { return null; }
-    final HllSketch result = state.getResult();
-    if (result == null) { return null; }
-    return new BytesWritable(result.toCompactByteArray());
-  }
+    private void initializeState(final UnionState state, final Object data) {
+        final int lgK = ((IntWritable) this.intermediateInspector_.getStructFieldData(data, this.intermediateInspector_.getStructFieldRef(LG_K_FIELD))).get();
+        final TgtHllType type = TgtHllType.valueOf(((Text) this.intermediateInspector_.getStructFieldData(data, this.intermediateInspector_.getStructFieldRef(HLL_TYPE_FIELD))).toString());
+        state.init(lgK, type);
+    }
 
-  @Override
-  public void reset(@SuppressWarnings("deprecation") final AggregationBuffer buf)
-      throws HiveException {
-    final State state = (State) buf;
-    state.reset();
-  }
+    @Override
+    public Object terminate(@SuppressWarnings("deprecation") final AggregationBuffer buf) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public void reset(@SuppressWarnings("deprecation") final AggregationBuffer buf) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

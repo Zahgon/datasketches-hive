@@ -16,11 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import java.util.Arrays;
-
 import org.apache.datasketches.hive.common.BytesWritableHelper;
 import org.apache.datasketches.tuple.Sketch;
 import org.apache.datasketches.tuple.Sketches;
@@ -37,99 +35,68 @@ import org.apache.hadoop.io.IntWritable;
 
 abstract class SketchEvaluator<S extends Summary> extends GenericUDAFEvaluator {
 
-  protected static final String NOMINAL_NUM_ENTRIES_FIELD = "nominalEntries";
-  protected static final String SKETCH_FIELD = "sketch";
+    protected static final String NOMINAL_NUM_ENTRIES_FIELD = "nominalEntries";
 
-  protected PrimitiveObjectInspector nominalNumEntriesInspector_;
-  protected StructObjectInspector intermediateInspector_;
+    protected static final String SKETCH_FIELD = "sketch";
 
-  /**
-   * Get an instance of SummaryDeserializer
-   * @return SummaryDeserializer
-   */
-  protected abstract SummaryDeserializer<S> getSummaryDeserializer();
+    protected PrimitiveObjectInspector nominalNumEntriesInspector_;
 
-  /**
-   * Get an instance of SummaryFactory possibly parameterized
-   * based on the original input array of objects.
-   * Might be called once during the first call to iterate.
-   * @param data original input array of objects
-   * @return an instance of SummaryFactory
-   */
-  protected abstract SummaryFactory<S> getSummaryFactory(Object[] data);
+    protected StructObjectInspector intermediateInspector_;
 
-  /**
-   * Get an instance of SummarySetOperations possibly parameterized
-   * based on the original input array of objects.
-   * Might be called once during the first call to iterate.
-   * @param data original input array of objects
-   * @return an instance of SummarySetOperations
-   */
-  protected abstract SummarySetOperations<S> getSummarySetOperationsForIterate(Object[] data);
+    /**
+     * Get an instance of SummaryDeserializer
+     * @return SummaryDeserializer
+     */
+    protected abstract SummaryDeserializer<S> getSummaryDeserializer();
 
-  @Override
-  public Object terminatePartial(final @SuppressWarnings("deprecation") AggregationBuffer buf)
-      throws HiveException {
-    @SuppressWarnings("unchecked")
-    final State<S> state = (State<S>) buf;
-    final Sketch<S> intermediate = state.getResult();
-    if (intermediate == null) { return null; }
-    final byte[] bytes = intermediate.toByteArray();
-    return Arrays.asList(
-      new IntWritable(state.getNominalNumEntries()),
-      new BytesWritable(bytes)
-    );
-  }
+    /**
+     * Get an instance of SummaryFactory possibly parameterized
+     * based on the original input array of objects.
+     * Might be called once during the first call to iterate.
+     * @param data original input array of objects
+     * @return an instance of SummaryFactory
+     */
+    protected abstract SummaryFactory<S> getSummaryFactory(Object[] data);
 
-  @Override
-  public void merge(final @SuppressWarnings("deprecation") AggregationBuffer buf, final Object data)
-      throws HiveException {
-    if (data == null) { return; }
-    @SuppressWarnings("unchecked")
-    final UnionState<S> state = (UnionState<S>) buf;
-    if (!state.isInitialized()) {
-      initializeState(state, data);
+    /**
+     * Get an instance of SummarySetOperations possibly parameterized
+     * based on the original input array of objects.
+     * Might be called once during the first call to iterate.
+     * @param data original input array of objects
+     * @return an instance of SummarySetOperations
+     */
+    protected abstract SummarySetOperations<S> getSummarySetOperationsForIterate(Object[] data);
+
+    @Override
+    public Object terminatePartial(@SuppressWarnings("deprecation") final AggregationBuffer buf) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    final BytesWritable serializedSketch =
-        (BytesWritable) this.intermediateInspector_.getStructFieldData(
-            data, this.intermediateInspector_.getStructFieldRef(SKETCH_FIELD));
-    state.update(Sketches.heapifySketch(
-        BytesWritableHelper.wrapAsMemory(serializedSketch),
-        getSummaryDeserializer()));
-  }
 
-  protected void initializeState(final UnionState<S> state, final Object data) {
-    final int nominalNumEntries = ((IntWritable) this.intermediateInspector_.getStructFieldData(
-        data, this.intermediateInspector_.getStructFieldRef(NOMINAL_NUM_ENTRIES_FIELD))).get();
-    state.init(nominalNumEntries, getSummarySetOperationsForMerge(data));
-  }
+    @Override
+    public void merge(@SuppressWarnings("deprecation") final AggregationBuffer buf, final Object data) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Get an instance of SummarySetOperations possibly parameterized
-   * based on the intermediate data object.
-   * Might be called once during the first call to merge.
-   * @param data intermediate data object
-   * @return an instance of SummarySetOperations
-   */
-  protected abstract SummarySetOperations<S> getSummarySetOperationsForMerge(Object data);
+    protected void initializeState(final UnionState<S> state, final Object data) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public Object terminate(final @SuppressWarnings("deprecation") AggregationBuffer buf)
-      throws HiveException {
-    @SuppressWarnings("unchecked")
-    final State<S> state = (State<S>) buf;
-    if (state == null) { return null; }
-    final Sketch<S> result = state.getResult();
-    if (result == null) { return null; }
-    return new BytesWritable(result.toByteArray());
-  }
+    /**
+     * Get an instance of SummarySetOperations possibly parameterized
+     * based on the intermediate data object.
+     * Might be called once during the first call to merge.
+     * @param data intermediate data object
+     * @return an instance of SummarySetOperations
+     */
+    protected abstract SummarySetOperations<S> getSummarySetOperationsForMerge(Object data);
 
-  @Override
-  public void reset(@SuppressWarnings("deprecation") final AggregationBuffer buf)
-      throws HiveException {
-    @SuppressWarnings("unchecked")
-    final State<S> state = (State<S>) buf;
-    state.reset();
-  }
+    @Override
+    public Object terminate(@SuppressWarnings("deprecation") final AggregationBuffer buf) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public void reset(@SuppressWarnings("deprecation") final AggregationBuffer buf) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

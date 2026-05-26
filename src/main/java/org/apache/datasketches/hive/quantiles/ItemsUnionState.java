@@ -16,11 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.quantiles;
 
 import java.util.Comparator;
-
 import org.apache.datasketches.common.ArrayOfItemsSerDe;
 import org.apache.datasketches.memory.Memory;
 import org.apache.datasketches.quantiles.ItemsSketch;
@@ -29,54 +27,42 @@ import org.apache.hadoop.hive.ql.udf.generic.GenericUDAFEvaluator.AbstractAggreg
 
 class ItemsUnionState<T> extends AbstractAggregationBuffer {
 
-  private final Class<T> clazz_;
-  private final Comparator<? super T> comparator_;
-  private final ArrayOfItemsSerDe<T> serDe_;
-  private ItemsUnion<T> union;
+    private final Class<T> clazz_;
 
-  ItemsUnionState(final Class<T> clazz, final Comparator<? super T> comparator, final ArrayOfItemsSerDe<T> serDe) {
-    this.clazz_ = clazz;
-    this.comparator_ = comparator;
-    this.serDe_ = serDe;
-  }
+    private final Comparator<? super T> comparator_;
 
-  // initializing is needed only in the first phase (iterate)
-  void init(final int k) {
-    if (k > 0) {
-      this.union = ItemsUnion.getInstance(this.clazz_, k, this.comparator_);
-    } else {
-      this.union = ItemsUnion.getInstance(this.clazz_, this.comparator_);
+    private final ArrayOfItemsSerDe<T> serDe_;
+
+    private ItemsUnion<T> union;
+
+    ItemsUnionState(final Class<T> clazz, final Comparator<? super T> comparator, final ArrayOfItemsSerDe<T> serDe) {
+        this.clazz_ = clazz;
+        this.comparator_ = comparator;
+        this.serDe_ = serDe;
     }
-  }
 
-  boolean isInitialized() {
-    return this.union != null;
-  }
-
-  void update(final T value) {
-    if (this.union == null) {
-      this.union = ItemsUnion.getInstance(this.clazz_, this.comparator_);
+    // initializing is needed only in the first phase (iterate)
+    void init(final int k) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    this.union.update(value);
-  }
 
-  void update(final Memory serializedSketch) {
-    final ItemsSketch<T> incomingSketch =
-        ItemsSketch.getInstance(this.clazz_, serializedSketch, this.comparator_, this.serDe_);
-    if (this.union == null) {
-      this.union = ItemsUnion.getInstance(incomingSketch);
-    } else {
-      this.union.union(incomingSketch);
+    boolean isInitialized() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  public ItemsSketch<T> getResult() {
-    if (this.union == null) { return null; }
-    return this.union.getResultAndReset();
-  }
+    void update(final T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  void reset() {
-    this.union = null;
-  }
+    void update(final Memory serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public ItemsSketch<T> getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

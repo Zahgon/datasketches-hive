@@ -16,12 +16,10 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.apache.commons.math3.stat.descriptive.SummaryStatistics;
 import org.apache.datasketches.hive.common.BytesWritableHelper;
 import org.apache.datasketches.tuple.arrayofdoubles.ArrayOfDoublesSketch;
@@ -30,35 +28,16 @@ import org.apache.hadoop.hive.ql.exec.Description;
 import org.apache.hadoop.hive.ql.exec.UDF;
 import org.apache.hadoop.io.BytesWritable;
 
-@Description(
-    name = "ArrayOfDoublesSketchToMeans",
-    value = "_FUNC_(sketch)",
-    extended = "Returns a list of mean values from a given ArrayOfDoublesSketch."
-    + " The result will be N double values, where N is the number of double values kept in the"
-    + " sketch per key.")
+@Description(name = "ArrayOfDoublesSketchToMeans", value = "_FUNC_(sketch)", extended = "Returns a list of mean values from a given ArrayOfDoublesSketch." + " The result will be N double values, where N is the number of double values kept in the" + " sketch per key.")
 @SuppressWarnings("deprecation")
 public class ArrayOfDoublesSketchToMeansUDF extends UDF {
 
-  /**
-   * Get means from a given ArrayOfDoublesSketch
-   * @param serializedSketch ArrayOfDoublesSketch in as serialized binary
-   * @return list of means
-   */
-  public List<Double> evaluate(final BytesWritable serializedSketch) {
-    if (serializedSketch == null) { return null; }
-    final ArrayOfDoublesSketch sketch = ArrayOfDoublesSketches.wrapSketch(
-        BytesWritableHelper.wrapAsMemory(serializedSketch));
-
-    if (sketch.getRetainedEntries() < 1) {
-      return null;
+    /**
+     * Get means from a given ArrayOfDoublesSketch
+     * @param serializedSketch ArrayOfDoublesSketch in as serialized binary
+     * @return list of means
+     */
+    public List<Double> evaluate(final BytesWritable serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-    final SummaryStatistics[] summaries = ArrayOfDoublesSketchStats.sketchToSummaryStatistics(sketch);
-    final List<Double> means = new ArrayList<>(sketch.getNumValues());
-    for (int i = 0; i < sketch.getNumValues(); i++) {
-      means.add(summaries[i].getMean());
-    }
-    return means;
-  }
-
 }

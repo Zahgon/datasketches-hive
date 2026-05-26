@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.kll;
 
 import org.apache.datasketches.hive.common.BytesWritableHelper;
@@ -25,21 +24,16 @@ import org.apache.hadoop.hive.ql.exec.Description;
 import org.apache.hadoop.hive.ql.exec.UDF;
 import org.apache.hadoop.io.BytesWritable;
 
-@Description(name = "GetN", value = "_FUNC_(sketch)",
-extended = " Returns the total number of observed input values (stream length) from a given KllFloatsSketch.")
+@Description(name = "GetN", value = "_FUNC_(sketch)", extended = " Returns the total number of observed input values (stream length) from a given KllFloatsSketch.")
 @SuppressWarnings("deprecation")
 public class GetNUDF extends UDF {
 
-  /**
-   * Returns N from a given sketch
-   * @param serializedSketch serialized sketch
-   * @return stream length
-   */
-  public Long evaluate(final BytesWritable serializedSketch) {
-    if (serializedSketch == null) { return null; }
-    final KllFloatsSketch sketch =
-        KllFloatsSketch.heapify(BytesWritableHelper.wrapAsMemory(serializedSketch));
-    return sketch.getN();
-  }
-
+    /**
+     * Returns N from a given sketch
+     * @param serializedSketch serialized sketch
+     * @return stream length
+     */
+    public Long evaluate(final BytesWritable serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

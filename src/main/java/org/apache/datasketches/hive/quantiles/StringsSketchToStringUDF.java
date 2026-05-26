@@ -16,11 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.quantiles;
 
 import java.util.Comparator;
-
 import org.apache.datasketches.common.ArrayOfStringsSerDe;
 import org.apache.datasketches.hive.common.BytesWritableHelper;
 import org.apache.datasketches.quantiles.ItemsSketch;
@@ -28,25 +26,16 @@ import org.apache.hadoop.hive.ql.exec.Description;
 import org.apache.hadoop.hive.ql.exec.UDF;
 import org.apache.hadoop.io.BytesWritable;
 
-@Description(name = "ToString", value = "_FUNC_(sketch)",
-extended = " Returns a human-readable summary of a given ItemsSketch<String>.")
+@Description(name = "ToString", value = "_FUNC_(sketch)", extended = " Returns a human-readable summary of a given ItemsSketch<String>.")
 @SuppressWarnings("deprecation")
 public class StringsSketchToStringUDF extends UDF {
 
-  /**
-   * Returns a human-readable summary of a given sketch
-   * @param serializedSketch serialized sketch
-   * @return text summary
-   */
-  public String evaluate(final BytesWritable serializedSketch) {
-    if (serializedSketch == null) { return null; }
-    final ItemsSketch<String> sketch = ItemsSketch.getInstance(
-      String.class,
-      BytesWritableHelper.wrapAsMemory(serializedSketch),
-      Comparator.naturalOrder(),
-      new ArrayOfStringsSerDe()
-    );
-    return sketch.toString();
-  }
-
+    /**
+     * Returns a human-readable summary of a given sketch
+     * @param serializedSketch serialized sketch
+     * @return text summary
+     */
+    public String evaluate(final BytesWritable serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

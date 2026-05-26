@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.kll;
 
 import org.apache.hadoop.hive.ql.exec.UDFArgumentTypeException;
@@ -26,23 +25,11 @@ import org.apache.hadoop.hive.serde2.objectinspector.PrimitiveObjectInspector;
 
 final class ObjectInspectorValidator {
 
-  static void validateCategoryPrimitive(
-      final ObjectInspector inspector, final int index) throws SemanticException {
-    if (inspector.getCategory() != ObjectInspector.Category.PRIMITIVE) {
-      throw new UDFArgumentTypeException(index, "Primitive argument expected, but "
-          + inspector.getCategory().name() + " was recieved");
+    static void validateCategoryPrimitive(final ObjectInspector inspector, final int index) throws SemanticException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  static void validateGivenPrimitiveCategory(final ObjectInspector inspector, final int index,
-      final PrimitiveObjectInspector.PrimitiveCategory category) throws SemanticException
-  {
-    validateCategoryPrimitive(inspector, index);
-    final PrimitiveObjectInspector primitiveInspector = (PrimitiveObjectInspector) inspector;
-    if (primitiveInspector.getPrimitiveCategory() != category) {
-      throw new UDFArgumentTypeException(index, category.name() + " value expected as the argument "
-          + (index + 1) + " but " + primitiveInspector.getPrimitiveCategory().name() + " was received");
+    static void validateGivenPrimitiveCategory(final ObjectInspector inspector, final int index, final PrimitiveObjectInspector.PrimitiveCategory category) throws SemanticException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
-
 }

@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.theta;
 
 import org.apache.datasketches.memory.Memory;
@@ -29,84 +28,48 @@ import org.apache.hadoop.hive.serde2.objectinspector.primitive.PrimitiveObjectIn
 
 class UnionState extends AbstractAggregationBuffer {
 
-  static final float DEFAULT_SAMPLING_PROBABILITY = 1;
+    static final float DEFAULT_SAMPLING_PROBABILITY = 1;
 
-  private int nominalEntries_;
-  private long seed_;
-  private Union union_;
+    private int nominalEntries_;
 
-  public boolean isInitialized() {
-    return this.union_ != null;
-  }
+    private long seed_;
 
-  // sampling probability is not relevant for merging
-  public void init(final int nominalEntries, final long seed) {
-    init(nominalEntries, UnionState.DEFAULT_SAMPLING_PROBABILITY, seed);
-  }
+    private Union union_;
 
-  public void init(final int nominalEntries, final float samplingProbability, final long seed) {
-    this.nominalEntries_ = nominalEntries;
-    this.seed_ = seed;
-    this.union_ = SetOperation.builder().setNominalEntries(nominalEntries).setP(samplingProbability)
-        .setSeed(seed).buildUnion();
-  }
-
-  public int getNominalEntries() {
-    return this.nominalEntries_;
-  }
-
-  public long getSeed() {
-    return this.seed_;
-  }
-
-  public void update(final Memory mem) {
-    this.union_.union(mem);
-  }
-
-  public void update(final Object value, final PrimitiveObjectInspector objectInspector) {
-    switch (objectInspector.getPrimitiveCategory()) {
-    case BINARY:
-      this.union_.update(PrimitiveObjectInspectorUtils.getBinary(value, objectInspector).copyBytes());
-      return;
-    case BYTE:
-      this.union_.update(PrimitiveObjectInspectorUtils.getByte(value, objectInspector));
-      return;
-    case DOUBLE:
-      this.union_.update(PrimitiveObjectInspectorUtils.getDouble(value, objectInspector));
-      return;
-    case FLOAT:
-      this.union_.update(PrimitiveObjectInspectorUtils.getFloat(value, objectInspector));
-      return;
-    case INT:
-      this.union_.update(PrimitiveObjectInspectorUtils.getInt(value, objectInspector));
-      return;
-    case LONG:
-      this.union_.update(PrimitiveObjectInspectorUtils.getLong(value, objectInspector));
-      return;
-    case STRING:
-      this.union_.update(PrimitiveObjectInspectorUtils.getString(value, objectInspector));
-      return;
-    case CHAR:
-      this.union_.update(PrimitiveObjectInspectorUtils.getHiveChar(value, objectInspector).getValue());
-      return;
-    case VARCHAR:
-      this.union_.update(PrimitiveObjectInspectorUtils.getHiveVarchar(value, objectInspector).getValue());
-      return;
-    default:
-      throw new IllegalArgumentException(
-        "Unrecongnized input data type " + value.getClass().getSimpleName() + " category "
-        + objectInspector.getPrimitiveCategory() + ", please use data of the following types: "
-        + "byte, double, float, int, long, char, varchar or string.");
+    public boolean isInitialized() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  public Sketch getResult() {
-    if (this.union_ == null) { return null; }
-    return this.union_.getResult();
-  }
+    // sampling probability is not relevant for merging
+    public void init(final int nominalEntries, final long seed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void reset() {
-    this.union_ = null;
-  }
+    public void init(final int nominalEntries, final float samplingProbability, final long seed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public int getNominalEntries() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public long getSeed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void update(final Memory mem) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void update(final Object value, final PrimitiveObjectInspector objectInspector) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Sketch getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

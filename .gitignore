@@ -64,3 +64,8 @@ build.xml
 _site/
 _*
 _*/
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

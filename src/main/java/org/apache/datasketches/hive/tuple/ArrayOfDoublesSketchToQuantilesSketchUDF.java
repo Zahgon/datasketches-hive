@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import org.apache.datasketches.hive.common.BytesWritableHelper;
@@ -30,70 +29,39 @@ import org.apache.hadoop.hive.ql.exec.Description;
 import org.apache.hadoop.hive.ql.exec.UDF;
 import org.apache.hadoop.io.BytesWritable;
 
-@Description(
-    name = "ArrayOfDoublesSketchToQuantilesSketch",
-    value = "_FUNC_(sketch, column, k)",
-    extended = "Returns a quanitles DoublesSketch constructed from a given"
-    + " column of double values from a given ArrayOfDoublesSketch using parameter k"
-    + " that determines the accuracy and size of the quantiles sketch."
-    + " The column number is optional (the default is 1)."
-    + " The parameter k is optional (the default is defined in the sketch library)."
-    + " The result is a serialized quantiles sketch.")
+@Description(name = "ArrayOfDoublesSketchToQuantilesSketch", value = "_FUNC_(sketch, column, k)", extended = "Returns a quanitles DoublesSketch constructed from a given" + " column of double values from a given ArrayOfDoublesSketch using parameter k" + " that determines the accuracy and size of the quantiles sketch." + " The column number is optional (the default is 1)." + " The parameter k is optional (the default is defined in the sketch library)." + " The result is a serialized quantiles sketch.")
 @SuppressWarnings("deprecation")
 public class ArrayOfDoublesSketchToQuantilesSketchUDF extends UDF {
 
-  /**
-   * Convert the first column from a given ArrayOfDoublesSketch to a quantiles DoublesSketch
-   * using the default parameter k.
-   * @param serializedSketch ArrayOfDoublesSketch in as serialized binary
-   * @return serialized DoublesSketch
-   */
-  public BytesWritable evaluate(final BytesWritable serializedSketch) {
-    return evaluate(serializedSketch, 1, 0);
-  }
+    /**
+     * Convert the first column from a given ArrayOfDoublesSketch to a quantiles DoublesSketch
+     * using the default parameter k.
+     * @param serializedSketch ArrayOfDoublesSketch in as serialized binary
+     * @return serialized DoublesSketch
+     */
+    public BytesWritable evaluate(final BytesWritable serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Convert a given column from a given ArrayOfDoublesSketch to a quantiles DoublesSketch
-   * using the default parameter k.
-   * @param serializedSketch ArrayOfDoublesSketch in as serialized binary
-   * @param column 1-based column number
-   * @return serialized DoublesSketch
-   */
-  public BytesWritable evaluate(final BytesWritable serializedSketch, final int column) {
-    return evaluate(serializedSketch, column, 0);
-  }
+    /**
+     * Convert a given column from a given ArrayOfDoublesSketch to a quantiles DoublesSketch
+     * using the default parameter k.
+     * @param serializedSketch ArrayOfDoublesSketch in as serialized binary
+     * @param column 1-based column number
+     * @return serialized DoublesSketch
+     */
+    public BytesWritable evaluate(final BytesWritable serializedSketch, final int column) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Convert a given column from a given ArrayOfDoublesSketch to a quantiles DoublesSketch
-   * @param serializedSketch ArrayOfDoublesSketch in as serialized binary
-   * @param column 1-based column number
-   * @param k parameter that determines the accuracy and size of the quantiles sketch
-   * @return serialized DoublesSketch
-   */
-  public BytesWritable evaluate(final BytesWritable serializedSketch, final int column,
-      final int k) {
-    if (serializedSketch == null) { return null; }
-    final ArrayOfDoublesSketch sketch = ArrayOfDoublesSketches.wrapSketch(
-        BytesWritableHelper.wrapAsMemory(serializedSketch));
-    if (column < 1) {
-      throw new IllegalArgumentException("Column number must be greater than zero. Received: "
-          + column);
+    /**
+     * Convert a given column from a given ArrayOfDoublesSketch to a quantiles DoublesSketch
+     * @param serializedSketch ArrayOfDoublesSketch in as serialized binary
+     * @param column 1-based column number
+     * @param k parameter that determines the accuracy and size of the quantiles sketch
+     * @return serialized DoublesSketch
+     */
+    public BytesWritable evaluate(final BytesWritable serializedSketch, final int column, final int k) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    if (column > sketch.getNumValues()) {
-      throw new IllegalArgumentException("Column number " + column
-          + " is out of range. The given sketch has "
-          + sketch.getNumValues() + " columns");
-    }
-    final DoublesSketchBuilder builder = DoublesSketch.builder();
-    if (k > 0) {
-      builder.setK(k);
-    }
-    final UpdateDoublesSketch qs = builder.build();
-    final ArrayOfDoublesSketchIterator it = sketch.iterator();
-    while (it.next()) {
-      qs.update(it.getValues()[column - 1]);
-    }
-    return new BytesWritable(qs.compact().toByteArray());
-  }
-
 }

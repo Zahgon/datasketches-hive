@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.kll;
 
 import org.apache.datasketches.hive.common.BytesWritableHelper;
@@ -32,62 +31,42 @@ import org.apache.hadoop.io.BytesWritable;
 
 abstract class SketchEvaluator extends GenericUDAFEvaluator {
 
-  protected PrimitiveObjectInspector inputInspector_;
-  protected PrimitiveObjectInspector kInspector_;
+    protected PrimitiveObjectInspector inputInspector_;
 
-  @Override
-  public ObjectInspector init(final Mode mode, final ObjectInspector[] parameters) throws HiveException {
-    super.init(mode, parameters);
-    this.inputInspector_ = (PrimitiveObjectInspector) parameters[0];
+    protected PrimitiveObjectInspector kInspector_;
 
-    // Parameters:
-    // In PARTIAL1 and COMPLETE mode, the parameters are original data.
-    // In PARTIAL2 and FINAL mode, the parameters are partial aggregations.
-    if ((mode == Mode.PARTIAL1) || (mode == Mode.COMPLETE)) {
-      if (parameters.length > 1) {
-        this.kInspector_ = (PrimitiveObjectInspector) parameters[1];
-      }
+    @Override
+    public ObjectInspector init(final Mode mode, final ObjectInspector[] parameters) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    return PrimitiveObjectInspectorFactory.getPrimitiveWritableObjectInspector(PrimitiveCategory.BINARY);
-  }
+    @SuppressWarnings("deprecation")
+    @Override
+    public void reset(final AggregationBuffer buf) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @SuppressWarnings("deprecation")
-  @Override
-  public void reset(final AggregationBuffer buf) throws HiveException {
-    final SketchState state = (SketchState) buf;
-    state.reset();
-  }
+    @SuppressWarnings("deprecation")
+    @Override
+    public Object terminatePartial(final AggregationBuffer buf) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @SuppressWarnings("deprecation")
-  @Override
-  public Object terminatePartial(final AggregationBuffer buf) throws HiveException {
-    return terminate(buf);
-  }
+    @SuppressWarnings("deprecation")
+    @Override
+    public void merge(final AggregationBuffer buf, final Object data) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @SuppressWarnings("deprecation")
-  @Override
-  public void merge(final AggregationBuffer buf, final Object data) throws HiveException {
-    if (data == null) { return; }
-    final SketchState state = (SketchState) buf;
-    final Memory serializedSketch = BytesWritableHelper.wrapAsMemory(
-        (BytesWritable) this.inputInspector_.getPrimitiveWritableObject(data));
-    state.update(KllFloatsSketch.heapify(serializedSketch));
-  }
+    @SuppressWarnings("deprecation")
+    @Override
+    public Object terminate(final AggregationBuffer buf) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @SuppressWarnings("deprecation")
-  @Override
-  public Object terminate(final AggregationBuffer buf) throws HiveException {
-    final SketchState state = (SketchState) buf;
-    final KllFloatsSketch resultSketch = state.getResult();
-    if (resultSketch == null) { return null; }
-    return new BytesWritable(resultSketch.toByteArray());
-  }
-
-  @SuppressWarnings("deprecation")
-  @Override
-  public AggregationBuffer getNewAggregationBuffer() throws HiveException {
-    return new SketchState();
-  }
-
+    @SuppressWarnings("deprecation")
+    @Override
+    public AggregationBuffer getNewAggregationBuffer() throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

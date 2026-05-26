@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import org.apache.datasketches.tuple.arrayofdoubles.ArrayOfDoublesSetOperationBuilder;
@@ -25,32 +24,28 @@ import org.apache.datasketches.tuple.arrayofdoubles.ArrayOfDoublesUnion;
 
 class ArrayOfDoublesUnionState extends ArrayOfDoublesState {
 
-  private ArrayOfDoublesUnion union_;
+    private ArrayOfDoublesUnion union_;
 
-  boolean isInitialized() {
-    return this.union_ != null;
-  }
+    boolean isInitialized() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  void init(final int nominalNumEntries, final int numValues) {
-    super.init(nominalNumEntries, numValues);
-    this.union_ = new ArrayOfDoublesSetOperationBuilder()
-        .setNominalEntries(nominalNumEntries).setNumberOfValues(numValues).buildUnion();
-  }
+    @Override
+    void init(final int nominalNumEntries, final int numValues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  void update(final ArrayOfDoublesSketch sketch) {
-    this.union_.union(sketch);
-  }
+    void update(final ArrayOfDoublesSketch sketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  ArrayOfDoublesSketch getResult() {
-    if (this.union_ == null) { return null; }
-    return this.union_.getResult();
-  }
+    @Override
+    ArrayOfDoublesSketch getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  void reset() {
-    this.union_ = null;
-  }
-
+    @Override
+    void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.quantiles;
 
 import org.apache.hadoop.hive.ql.exec.Description;
@@ -30,44 +29,20 @@ import org.apache.hadoop.hive.serde2.objectinspector.ObjectInspector;
 import org.apache.hadoop.hive.serde2.objectinspector.PrimitiveObjectInspector.PrimitiveCategory;
 import org.apache.hadoop.hive.serde2.objectinspector.primitive.PrimitiveObjectInspectorUtils;
 
-@Description(name = "DataToSketch", value = "_FUNC_(value, k) - "
-  + "Returns a QuantilesSketch in a serialized form as a binary blob."
-  + " Values must be of type double."
-  + " Parameter k controls the accuracy and the size of the sketch."
-  + " If k is ommitted, the default is used.")
+@Description(name = "DataToSketch", value = "_FUNC_(value, k) - " + "Returns a QuantilesSketch in a serialized form as a binary blob." + " Values must be of type double." + " Parameter k controls the accuracy and the size of the sketch." + " If k is ommitted, the default is used.")
 @SuppressWarnings("deprecation")
 public class DataToDoublesSketchUDAF extends AbstractGenericUDAFResolver {
 
-  @Override
-  public GenericUDAFEvaluator getEvaluator(final GenericUDAFParameterInfo info)
-      throws SemanticException {
-    final ObjectInspector[] inspectors = info.getParameterObjectInspectors();
-    if ((inspectors.length != 1) && (inspectors.length != 2)) {
-      throw new UDFArgumentException("One or two arguments expected");
-    }
-    ObjectInspectorValidator.validateGivenPrimitiveCategory(inspectors[0], 0,
-        PrimitiveCategory.DOUBLE);
-    if (inspectors.length == 2) {
-      ObjectInspectorValidator.validateGivenPrimitiveCategory(inspectors[1], 1,
-          PrimitiveCategory.INT);
-    }
-    return new DataToSketchEvaluator();
-  }
-
-  static class DataToSketchEvaluator extends DoublesEvaluator {
-
     @Override
-    public void iterate(final AggregationBuffer buf, final Object[] data) throws HiveException {
-      if (data[0] == null) { return; }
-      final DoublesUnionState state = (DoublesUnionState) buf;
-      if (!state.isInitialized() && (this.kObjectInspector != null)) {
-        final int k = PrimitiveObjectInspectorUtils.getInt(data[1], this.kObjectInspector);
-        state.init(k);
-      }
-      final double value = (double) this.inputObjectInspector.getPrimitiveJavaObject(data[0]);
-      state.update(value);
+    public GenericUDAFEvaluator getEvaluator(final GenericUDAFParameterInfo info) throws SemanticException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-  }
+    static class DataToSketchEvaluator extends DoublesEvaluator {
 
+        @Override
+        public void iterate(final AggregationBuffer buf, final Object[] data) throws HiveException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

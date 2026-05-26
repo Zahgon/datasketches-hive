@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.cpc;
 
 import org.apache.datasketches.cpc.CpcSketch;
@@ -25,70 +24,29 @@ import org.apache.hadoop.hive.serde2.objectinspector.primitive.PrimitiveObjectIn
 
 class SketchState extends State {
 
-  private CpcSketch sketch_;
+    private CpcSketch sketch_;
 
-  @Override
-  boolean isInitialized() {
-    return this.sketch_ != null;
-  }
-
-  @Override
-  void init(final int logK, final long seed) {
-    super.init(logK, seed);
-    this.sketch_ = new CpcSketch(logK, seed);
-  }
-
-  void update(final Object data, final PrimitiveObjectInspector objectInspector) {
-    switch (objectInspector.getPrimitiveCategory()) {
-      case BINARY:
-        this.sketch_.update(PrimitiveObjectInspectorUtils.getBinary(data, objectInspector)
-            .copyBytes());
-        return;
-      case BYTE:
-        this.sketch_.update(PrimitiveObjectInspectorUtils.getByte(data, objectInspector));
-        return;
-      case DOUBLE:
-        this.sketch_.update(PrimitiveObjectInspectorUtils.getDouble(data, objectInspector));
-        return;
-      case FLOAT:
-        this.sketch_.update(PrimitiveObjectInspectorUtils.getFloat(data, objectInspector));
-        return;
-      case INT:
-        this.sketch_.update(PrimitiveObjectInspectorUtils.getInt(data, objectInspector));
-        return;
-      case LONG:
-        this.sketch_.update(PrimitiveObjectInspectorUtils.getLong(data, objectInspector));
-        return;
-      case STRING:
-        // conversion to char[] avoids costly UTF-8 encoding
-        this.sketch_.update(PrimitiveObjectInspectorUtils.getString(data, objectInspector)
-            .toCharArray());
-        return;
-      case CHAR:
-        this.sketch_.update(PrimitiveObjectInspectorUtils.getHiveChar(data, objectInspector)
-            .getValue().toCharArray());
-        return;
-      case VARCHAR:
-        this.sketch_.update(PrimitiveObjectInspectorUtils.getHiveVarchar(data, objectInspector)
-            .getValue().toCharArray());
-        return;
-      default:
-        throw new IllegalArgumentException(
-          "Unrecongnized input data type " + data.getClass().getSimpleName() + " category "
-          + objectInspector.getPrimitiveCategory() + ", please use data of the following types: "
-          + "byte, double, float, int, long, char, varchar or string.");
+    @Override
+    boolean isInitialized() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  @Override
-  CpcSketch getResult() {
-    if (this.sketch_ == null) { return null; }
-    return this.sketch_;
-  }
+    @Override
+    void init(final int logK, final long seed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  void reset() {
-    this.sketch_ = null;
-  }
+    void update(final Object data, final PrimitiveObjectInspector objectInspector) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    CpcSketch getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

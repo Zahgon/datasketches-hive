@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.frequencies;
 
 import org.apache.datasketches.common.ArrayOfItemsSerDe;
@@ -26,44 +25,39 @@ import org.apache.hadoop.hive.ql.udf.generic.GenericUDAFEvaluator.AbstractAggreg
 
 class ItemsState<T> extends AbstractAggregationBuffer {
 
-  private int maxMapSize_;
-  private final ArrayOfItemsSerDe<T> serDe_;
-  private ItemsSketch<T> sketch;
+    private int maxMapSize_;
 
-  ItemsState(final ArrayOfItemsSerDe<T> serDe) {
-    this.serDe_ = serDe;
-  }
+    private final ArrayOfItemsSerDe<T> serDe_;
 
-  // initializing maxMapSize is needed for building sketches using update(value)
-  // not needed for merging sketches using update(sketch)
-  void init(final int maxMapSize) {
-    this.maxMapSize_ = maxMapSize;
-    this.sketch = new ItemsSketch<>(this.maxMapSize_);
-  }
+    private ItemsSketch<T> sketch;
 
-  boolean isInitialized() {
-    return this.sketch != null;
-  }
-
-  void update(final T value) {
-    this.sketch.update(value);
-  }
-
-  void update(final Memory serializedSketch) {
-    final ItemsSketch<T> incomingSketch = ItemsSketch.getInstance(serializedSketch, this.serDe_);
-    if (this.sketch == null) {
-      this.sketch = incomingSketch;
-    } else {
-      this.sketch.merge(incomingSketch);
+    ItemsState(final ArrayOfItemsSerDe<T> serDe) {
+        this.serDe_ = serDe;
     }
-  }
 
-  public ItemsSketch<T> getResult() {
-    return this.sketch;
-  }
+    // initializing maxMapSize is needed for building sketches using update(value)
+    // not needed for merging sketches using update(sketch)
+    void init(final int maxMapSize) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  void reset() {
-    this.sketch = null;
-  }
+    boolean isInitialized() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    void update(final T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    void update(final Memory serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ItemsSketch<T> getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

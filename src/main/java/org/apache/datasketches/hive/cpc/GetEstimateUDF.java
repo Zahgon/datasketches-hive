@@ -16,44 +16,35 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.cpc;
 
 import static org.apache.datasketches.thetacommon.ThetaUtil.DEFAULT_UPDATE_SEED;
-
 import org.apache.datasketches.cpc.CpcSketch;
 import org.apache.datasketches.hive.common.BytesWritableHelper;
 import org.apache.hadoop.hive.ql.exec.Description;
 import org.apache.hadoop.hive.ql.exec.UDF;
 import org.apache.hadoop.io.BytesWritable;
 
-@Description(
-    name = "GetEstimate",
-    value = "_FUNC_(sketch)",
-    extended = "Returns an estimate of unique count from a given CpcSketch."
-    + " The result is a double value.")
+@Description(name = "GetEstimate", value = "_FUNC_(sketch)", extended = "Returns an estimate of unique count from a given CpcSketch." + " The result is a double value.")
 @SuppressWarnings("deprecation")
 public class GetEstimateUDF extends UDF {
 
-  /**
-   * Get an estimate from a given CpcSketch with explicit seed
-   * @param serializedSketch CpcSketch in a serialized binary form
-   * @param seed update seed
-   * @return estimate of unique count
-   */
-  public Double evaluate(final BytesWritable serializedSketch, final long seed) {
-    if (serializedSketch == null) { return null; }
-    final CpcSketch sketch = CpcSketch.heapify(BytesWritableHelper.wrapAsMemory(serializedSketch), seed);
-    return sketch.getEstimate();
-  }
+    /**
+     * Get an estimate from a given CpcSketch with explicit seed
+     * @param serializedSketch CpcSketch in a serialized binary form
+     * @param seed update seed
+     * @return estimate of unique count
+     */
+    public Double evaluate(final BytesWritable serializedSketch, final long seed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Get an estimate from a given CpcSketch using the default seed
-   * @param serializedSketch CpcSketch in a serialized binary form
-   * @return estimate of unique count
-   */
-  public Double evaluate(final BytesWritable serializedSketch) {
-    return evaluate(serializedSketch, DEFAULT_UPDATE_SEED);
-  }
-
+    /**
+     * Get an estimate from a given CpcSketch using the default seed
+     * @param serializedSketch CpcSketch in a serialized binary form
+     * @return estimate of unique count
+     */
+    public Double evaluate(final BytesWritable serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

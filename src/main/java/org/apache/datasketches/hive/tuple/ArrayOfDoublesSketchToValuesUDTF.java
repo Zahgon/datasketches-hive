@@ -16,13 +16,11 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
 import org.apache.datasketches.hive.common.BytesWritableHelper;
 import org.apache.datasketches.tuple.arrayofdoubles.ArrayOfDoublesSketch;
 import org.apache.datasketches.tuple.arrayofdoubles.ArrayOfDoublesSketchIterator;
@@ -39,63 +37,27 @@ import org.apache.hadoop.hive.serde2.objectinspector.StructObjectInspector;
 import org.apache.hadoop.hive.serde2.objectinspector.primitive.PrimitiveObjectInspectorFactory;
 import org.apache.hadoop.io.BytesWritable;
 
-@Description(
-    name = "ArrayOfDoublesSketchToValues",
-    value = "_FUNC_(sketch) Return the list of tuple values",
-    extended = "Returns associated values of a given ArrayOfDoublesSketch as rows."
-        + " Each row will be N double values, where N is the number of double values kept in the"
-        + " sketch per key.")
+@Description(name = "ArrayOfDoublesSketchToValues", value = "_FUNC_(sketch) Return the list of tuple values", extended = "Returns associated values of a given ArrayOfDoublesSketch as rows." + " Each row will be N double values, where N is the number of double values kept in the" + " sketch per key.")
 public class ArrayOfDoublesSketchToValuesUDTF extends GenericUDTF {
 
-  PrimitiveObjectInspector inputObjectInspector;
+    PrimitiveObjectInspector inputObjectInspector;
 
-  @Override
-  public StructObjectInspector initialize(final ObjectInspector[] inspectors) throws UDFArgumentException {
-    if (inspectors.length != 1) {
-      throw new UDFArgumentException("One argument expected");
-    }
-    if (inspectors[0].getCategory() != ObjectInspector.Category.PRIMITIVE) {
-      throw new UDFArgumentTypeException(0, "Primitive argument expected, but "
-          + inspectors[0].getCategory().name() + " was recieved");
-    }
-    this.inputObjectInspector = (PrimitiveObjectInspector) inspectors[0];
-    if (this.inputObjectInspector.getPrimitiveCategory()
-        != PrimitiveObjectInspector.PrimitiveCategory.BINARY) {
-      throw new UDFArgumentTypeException(0, "Binary value expected as the first argument, but "
-          + this.inputObjectInspector.getPrimitiveCategory().name() + " was recieved");
+    @Override
+    public StructObjectInspector initialize(final ObjectInspector[] inspectors) throws UDFArgumentException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    return ObjectInspectorFactory.getStandardStructObjectInspector(
-      Arrays.asList("values"),
-      Arrays.asList(
-        ObjectInspectorFactory.getStandardListObjectInspector(
-          PrimitiveObjectInspectorFactory.javaDoubleObjectInspector
-        )
-      )
-    );
-  }
-
-  @Override
-  public void process(final Object[] data) throws HiveException {
-    if (data == null || data[0] == null) { return; }
-    final BytesWritable serializedSketch =
-      (BytesWritable) this.inputObjectInspector.getPrimitiveWritableObject(data[0]);
-    final ArrayOfDoublesSketch sketch = ArrayOfDoublesSketches.wrapSketch(
-        BytesWritableHelper.wrapAsMemory(serializedSketch));
-    final ArrayOfDoublesSketchIterator it = sketch.iterator();
-    while (it.next()) {
-      forward(new Object[] { primitivesToList(it.getValues()) });
+    @Override
+    public void process(final Object[] data) throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  @Override
-  public void close() throws HiveException {
-  }
+    @Override
+    public void close() throws HiveException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  static List<Double> primitivesToList(final double[] array) {
-    final List<Double> result = new ArrayList<>(array.length);
-    for (double item: array) { result.add(item); }
-    return result;
-  }
-
+    static List<Double> primitivesToList(final double[] array) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

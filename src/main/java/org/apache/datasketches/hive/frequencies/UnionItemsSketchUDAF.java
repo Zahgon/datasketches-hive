@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.frequencies;
 
 import org.apache.datasketches.common.ArrayOfItemsSerDe;
@@ -37,37 +36,22 @@ import org.apache.hadoop.hive.serde2.objectinspector.PrimitiveObjectInspector;
 @SuppressWarnings("deprecation")
 public abstract class UnionItemsSketchUDAF<T> extends AbstractGenericUDAFResolver {
 
-  @Override
-  public GenericUDAFEvaluator getEvaluator(final GenericUDAFParameterInfo info) throws SemanticException {
-    final ObjectInspector[] inspectors = info.getParameterObjectInspectors();
-    if (inspectors.length != 1) {
-      throw new UDFArgumentException("One argument expected");
-    }
-    if (inspectors[0].getCategory() != ObjectInspector.Category.PRIMITIVE) {
-      throw new UDFArgumentTypeException(0, "Primitive argument expected, but "
-          + inspectors[0].getTypeName() + " was recieved");
-    }
-    final PrimitiveObjectInspector inspector = (PrimitiveObjectInspector) inspectors[0];
-    if (inspector.getPrimitiveCategory() != PrimitiveObjectInspector.PrimitiveCategory.BINARY) {
-      throw new UDFArgumentTypeException(0, "Binary argument expected, but "
-          + inspector.getPrimitiveCategory().name() + " was received");
-    }
-    return createEvaluator();
-  }
-
-  abstract GenericUDAFEvaluator createEvaluator();
-
-  public static class UnionItemsSketchEvaluator<T> extends ItemsEvaluator<T> {
-
-    UnionItemsSketchEvaluator(final ArrayOfItemsSerDe<T> serDe) {
-      super(serDe);
-    }
-
     @Override
-    public void iterate(final AggregationBuffer buf, final Object[] data) throws HiveException {
-      merge(buf, data[0]);
+    public GenericUDAFEvaluator getEvaluator(final GenericUDAFParameterInfo info) throws SemanticException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-  }
+    abstract GenericUDAFEvaluator createEvaluator();
 
+    public static class UnionItemsSketchEvaluator<T> extends ItemsEvaluator<T> {
+
+        UnionItemsSketchEvaluator(final ArrayOfItemsSerDe<T> serDe) {
+            super(serDe);
+        }
+
+        @Override
+        public void iterate(final AggregationBuffer buf, final Object[] data) throws HiveException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

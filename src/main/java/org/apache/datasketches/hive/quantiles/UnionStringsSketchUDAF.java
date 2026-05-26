@@ -16,31 +16,25 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.quantiles;
 
 import java.util.Comparator;
-
 import org.apache.datasketches.common.ArrayOfStringsSerDe;
 import org.apache.hadoop.hive.ql.exec.Description;
 import org.apache.hadoop.hive.ql.udf.generic.GenericUDAFEvaluator;
 
-@Description(name = "Union", value = "_FUNC_(sketch) - "
-    + "Returns an ItemsSketch<String> in a serialized form as a binary blob."
-    + " Input values must also be serialized sketches.")
+@Description(name = "Union", value = "_FUNC_(sketch) - " + "Returns an ItemsSketch<String> in a serialized form as a binary blob." + " Input values must also be serialized sketches.")
 public class UnionStringsSketchUDAF extends UnionItemsSketchUDAF<String> {
 
-  @Override
-  public GenericUDAFEvaluator createEvaluator() {
-    return new UnionStringsSketchEvaluator();
-  }
-
-  static class UnionStringsSketchEvaluator extends UnionEvaluator<String> {
-
-    UnionStringsSketchEvaluator() {
-      super(String.class, Comparator.naturalOrder(), new ArrayOfStringsSerDe());
+    @Override
+    public GenericUDAFEvaluator createEvaluator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-  }
+    static class UnionStringsSketchEvaluator extends UnionEvaluator<String> {
 
+        UnionStringsSketchEvaluator() {
+            super(String.class, Comparator.naturalOrder(), new ArrayOfStringsSerDe());
+        }
+    }
 }

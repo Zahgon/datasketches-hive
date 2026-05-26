@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import org.apache.datasketches.tuple.SummaryDeserializer;
@@ -39,61 +38,45 @@ import org.apache.hadoop.hive.serde2.objectinspector.PrimitiveObjectInspector.Pr
  * DataToDoubleSummaryWithModeSketchUDAF with the default summary mode of Sum, but the
  * implementation is more complex because of the extra argument.
  */
-
-@Description(
-  name = "DataToDoubleSummarySketch",
-  value = "_FUNC_(key, double value, nominal number of entries, sampling probability)",
-  extended = "Returns a Sketch<DoubleSummary> as a binary blob that can be operated on by other"
-    + " tuple sketch related functions. The nominal number of entries is optional, must be a power"
-    + " of 2 and controls the relative error expected from the sketch."
-    + " A number of 16384 can be expected to yield errors of roughly +-1.5% in the estimation of"
-    + " uniques. The default number is defined in the sketches-core library, and at the time of this"
-    + " writing was 4096 (about 3% error)."
-    + " The sampling probability is optional and must be from 0 to 1. The default is 1 (no sampling)")
+@Description(name = "DataToDoubleSummarySketch", value = "_FUNC_(key, double value, nominal number of entries, sampling probability)", extended = "Returns a Sketch<DoubleSummary> as a binary blob that can be operated on by other" + " tuple sketch related functions. The nominal number of entries is optional, must be a power" + " of 2 and controls the relative error expected from the sketch." + " A number of 16384 can be expected to yield errors of roughly +-1.5% in the estimation of" + " uniques. The default number is defined in the sketches-core library, and at the time of this" + " writing was 4096 (about 3% error)." + " The sampling probability is optional and must be from 0 to 1. The default is 1 (no sampling)")
 public class DataToDoubleSummarySketchUDAF extends DataToSketchUDAF {
 
-  @Override
-  public GenericUDAFEvaluator getEvaluator(final GenericUDAFParameterInfo info) throws SemanticException {
-    super.getEvaluator(info);
-    final ObjectInspector[] inspectors = info.getParameterObjectInspectors();
-    ObjectInspectorValidator.validateGivenPrimitiveCategory(inspectors[1], 1, PrimitiveCategory.DOUBLE);
-    return createEvaluator();
-  }
-
-  @Override
-  public GenericUDAFEvaluator createEvaluator() {
-    return new DataToDoubleSummarySketchEvaluator();
-  }
-
-  static class DataToDoubleSummarySketchEvaluator extends DataToSketchEvaluator<Double, DoubleSummary> {
-
-    private static final SummaryDeserializer<DoubleSummary> SUMMARY_DESERIALIZER =
-        new DoubleSummaryDeserializer();
-    private static final SummaryFactory<DoubleSummary> SUMMARY_FACTORY =
-        new DoubleSummaryFactory(DoubleSummary.Mode.Sum);
-    private static final SummarySetOperations<DoubleSummary> SUMMARY_SET_OPS =
-        new DoubleSummarySetOperations(DoubleSummary.Mode.Sum);
-
     @Override
-    protected SummaryDeserializer<DoubleSummary> getSummaryDeserializer() {
-      return SUMMARY_DESERIALIZER;
+    public GenericUDAFEvaluator getEvaluator(final GenericUDAFParameterInfo info) throws SemanticException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected SummaryFactory<DoubleSummary> getSummaryFactory(final Object[] data) {
-      return SUMMARY_FACTORY;
+    public GenericUDAFEvaluator createEvaluator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override
-    protected SummarySetOperations<DoubleSummary> getSummarySetOperationsForIterate(final Object[] data) {
-      return null; // not needed for building sketches
+    static class DataToDoubleSummarySketchEvaluator extends DataToSketchEvaluator<Double, DoubleSummary> {
+
+        private static final SummaryDeserializer<DoubleSummary> SUMMARY_DESERIALIZER = new DoubleSummaryDeserializer();
+
+        private static final SummaryFactory<DoubleSummary> SUMMARY_FACTORY = new DoubleSummaryFactory(DoubleSummary.Mode.Sum);
+
+        private static final SummarySetOperations<DoubleSummary> SUMMARY_SET_OPS = new DoubleSummarySetOperations(DoubleSummary.Mode.Sum);
+
+        @Override
+        protected SummaryDeserializer<DoubleSummary> getSummaryDeserializer() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        protected SummaryFactory<DoubleSummary> getSummaryFactory(final Object[] data) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        protected SummarySetOperations<DoubleSummary> getSummarySetOperationsForIterate(final Object[] data) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        protected SummarySetOperations<DoubleSummary> getSummarySetOperationsForMerge(final Object data) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-
-    @Override
-    protected SummarySetOperations<DoubleSummary> getSummarySetOperationsForMerge(final Object data) {
-      return SUMMARY_SET_OPS;
-    }
-
-  }
-
 }

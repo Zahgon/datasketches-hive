@@ -16,12 +16,10 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import java.util.Arrays;
 import java.util.List;
-
 import org.apache.datasketches.hive.common.BytesWritableHelper;
 import org.apache.datasketches.tuple.Sketch;
 import org.apache.datasketches.tuple.TupleSketchIterator;
@@ -33,39 +31,18 @@ import org.apache.hadoop.hive.ql.exec.Description;
 import org.apache.hadoop.hive.ql.exec.UDF;
 import org.apache.hadoop.io.BytesWritable;
 
-@Description(
-    name = "DoubleSummarySketchToEstimates",
-    value = "_FUNC_(sketch)",
-    extended = "Returns a list of estimates from a given Sketch<DoubleSummary>."
-    + " The result will be two double values."
-    + " The first estimate is the estimate of the number of unique keys in the"
-    + " original population. Next there is an estimate of the sum of the parameter in the"
-    + " original population (sum of the values in the sketch scaled to the original population."
-    + " This estimate assumes that the DoubleSummary was used in the Sum mode.)")
+@Description(name = "DoubleSummarySketchToEstimates", value = "_FUNC_(sketch)", extended = "Returns a list of estimates from a given Sketch<DoubleSummary>." + " The result will be two double values." + " The first estimate is the estimate of the number of unique keys in the" + " original population. Next there is an estimate of the sum of the parameter in the" + " original population (sum of the values in the sketch scaled to the original population." + " This estimate assumes that the DoubleSummary was used in the Sum mode.)")
 @SuppressWarnings("deprecation")
 public class DoubleSummarySketchToEstimatesUDF extends UDF {
 
-  private static final SummaryDeserializer<DoubleSummary> SUMMARY_DESERIALIZER =
-      new DoubleSummaryDeserializer();
+    private static final SummaryDeserializer<DoubleSummary> SUMMARY_DESERIALIZER = new DoubleSummaryDeserializer();
 
-  /**
-   * Get estimates from a given Sketch&lt;DoubleSummary&gt;
-   * @param serializedSketch DoubleSummarySketch in a serialized binary form
-   * @return list of estimates
-   */
-  public List<Double> evaluate(final BytesWritable serializedSketch) {
-    if (serializedSketch == null) { return null; }
-    final Sketch<DoubleSummary> sketch =
-        Sketches.heapifySketch(BytesWritableHelper.wrapAsMemory(serializedSketch), SUMMARY_DESERIALIZER);
-    double sum = 0;
-    final TupleSketchIterator<DoubleSummary> it = sketch.iterator();
-    while (it.next()) {
-      sum += it.getSummary().getValue();
+    /**
+     * Get estimates from a given Sketch&lt;DoubleSummary&gt;
+     * @param serializedSketch DoubleSummarySketch in a serialized binary form
+     * @return list of estimates
+     */
+    public List<Double> evaluate(final BytesWritable serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return Arrays.asList(
-      sketch.getEstimate(),
-      sum / sketch.getTheta()
-    );
-  }
-
 }

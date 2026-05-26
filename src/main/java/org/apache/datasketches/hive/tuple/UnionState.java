@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import org.apache.datasketches.tuple.Sketch;
@@ -26,30 +25,27 @@ import org.apache.datasketches.tuple.Union;
 
 class UnionState<S extends Summary> extends State<S> {
 
-  private Union<S> union_;
+    private Union<S> union_;
 
-  boolean isInitialized() {
-    return this.union_ != null;
-  }
+    boolean isInitialized() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  void init(final int nominalNumEntries, final SummarySetOperations<S> summarySetOps) {
-    super.init(nominalNumEntries);
-    this.union_ = new Union<>(nominalNumEntries, summarySetOps);
-  }
+    void init(final int nominalNumEntries, final SummarySetOperations<S> summarySetOps) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  void update(final Sketch<S> sketch) {
-    this.union_.union(sketch);
-  }
+    void update(final Sketch<S> sketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  Sketch<S> getResult() {
-    if (this.union_ == null) { return null; }
-    return this.union_.getResult();
-  }
+    @Override
+    Sketch<S> getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  void reset() {
-    this.union_ = null;
-  }
-
+    @Override
+    void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

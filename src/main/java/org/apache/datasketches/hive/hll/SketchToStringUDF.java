@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.hll;
 
 import org.apache.datasketches.hive.common.BytesWritableHelper;
@@ -25,22 +24,16 @@ import org.apache.hadoop.hive.ql.exec.Description;
 import org.apache.hadoop.hive.ql.exec.UDF;
 import org.apache.hadoop.io.BytesWritable;
 
-@Description(
-    name = "SketchToString",
-    value = "_FUNC_(sketch)",
-    extended = "Returns a human-readable summary of a given HllSketch.")
+@Description(name = "SketchToString", value = "_FUNC_(sketch)", extended = "Returns a human-readable summary of a given HllSketch.")
 @SuppressWarnings("deprecation")
 public class SketchToStringUDF extends UDF {
 
-  /**
-   * Get a human-readable summary of a given HllSketch
-   * @param serializedSketch HllSketch in a serialized binary form
-   * @return text summary
-   */
-  public String evaluate(final BytesWritable serializedSketch) {
-    if (serializedSketch == null) { return null; }
-    final HllSketch sketch = HllSketch.wrap(BytesWritableHelper.wrapAsMemory(serializedSketch));
-    return sketch.toString();
-  }
-
+    /**
+     * Get a human-readable summary of a given HllSketch
+     * @param serializedSketch HllSketch in a serialized binary form
+     * @return text summary
+     */
+    public String evaluate(final BytesWritable serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

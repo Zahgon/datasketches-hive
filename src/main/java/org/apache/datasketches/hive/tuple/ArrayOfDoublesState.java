@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import org.apache.datasketches.tuple.arrayofdoubles.ArrayOfDoublesSketch;
@@ -24,24 +23,23 @@ import org.apache.hadoop.hive.ql.udf.generic.GenericUDAFEvaluator.AbstractAggreg
 
 abstract class ArrayOfDoublesState extends AbstractAggregationBuffer {
 
-  private int nominalNumEntries_;
-  private int numValues_;
+    private int nominalNumEntries_;
 
-  void init(final int numNominalEntries, final int numValues) {
-    this.nominalNumEntries_ = numNominalEntries;
-    this.numValues_ = numValues;
-  }
+    private int numValues_;
 
-  int getNominalNumEntries() {
-    return this.nominalNumEntries_;
-  }
+    void init(final int numNominalEntries, final int numValues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  int getNumValues() {
-    return this.numValues_;
-  }
+    int getNominalNumEntries() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  abstract ArrayOfDoublesSketch getResult();
+    int getNumValues() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  abstract void reset();
+    abstract ArrayOfDoublesSketch getResult();
 
+    abstract void reset();
 }

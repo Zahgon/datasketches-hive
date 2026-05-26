@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.kll;
 
 import org.apache.datasketches.kll.KllFloatsSketch;
@@ -24,39 +23,34 @@ import org.apache.hadoop.hive.ql.udf.generic.GenericUDAFEvaluator.AbstractAggreg
 
 class SketchState extends AbstractAggregationBuffer {
 
-  private KllFloatsSketch state_;
+    private KllFloatsSketch state_;
 
-  // initialization is needed in the first phase (iterate) only
-  void init() {
-    this.state_ = KllFloatsSketch.newHeapInstance();
-  }
-
-  void init(final int k) {
-    this.state_ = KllFloatsSketch.newHeapInstance(k);
-  }
-
-  boolean isInitialized() {
-    return this.state_ != null;
-  }
-
-  void update(final float value) {
-    this.state_.update(value);
-  }
-
-  void update(final KllFloatsSketch sketch) {
-    if (this.state_ == null) {
-      this.state_ = sketch;
-    } else {
-      this.state_.merge(sketch);
+    // initialization is needed in the first phase (iterate) only
+    void init() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  public KllFloatsSketch getResult() {
-    return this.state_;
-  }
+    void init(final int k) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  void reset() {
-    this.state_ = null;
-  }
+    boolean isInitialized() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    void update(final float value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    void update(final KllFloatsSketch sketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public KllFloatsSketch getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

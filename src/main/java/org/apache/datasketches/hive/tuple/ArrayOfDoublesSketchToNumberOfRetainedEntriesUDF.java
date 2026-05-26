@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import org.apache.datasketches.hive.common.BytesWritableHelper;
@@ -26,24 +25,16 @@ import org.apache.hadoop.hive.ql.exec.Description;
 import org.apache.hadoop.hive.ql.exec.UDF;
 import org.apache.hadoop.io.BytesWritable;
 
-@Description(
-    name = "ArrayOfDoublesSketchToNumberOfRetainedEntries",
-    value = "_FUNC_(sketch)",
-    extended = "Returns the number of retained entries from a given ArrayOfDoublesSketch."
-    + " The result is an integer value.")
+@Description(name = "ArrayOfDoublesSketchToNumberOfRetainedEntries", value = "_FUNC_(sketch)", extended = "Returns the number of retained entries from a given ArrayOfDoublesSketch." + " The result is an integer value.")
 @SuppressWarnings("deprecation")
 public class ArrayOfDoublesSketchToNumberOfRetainedEntriesUDF extends UDF {
 
-  /**
-   * Get number of retained entries from a given ArrayOfDoublesSketch
-   * @param serializedSketch ArrayOfDoublesSketch in as serialized binary
-   * @return number of retained entries
-   */
-  public Integer evaluate(final BytesWritable serializedSketch) {
-    if (serializedSketch == null) { return null; }
-    final ArrayOfDoublesSketch sketch = ArrayOfDoublesSketches.wrapSketch(
-        BytesWritableHelper.wrapAsMemory(serializedSketch));
-    return sketch.getRetainedEntries();
-  }
-
+    /**
+     * Get number of retained entries from a given ArrayOfDoublesSketch
+     * @param serializedSketch ArrayOfDoublesSketch in as serialized binary
+     * @return number of retained entries
+     */
+    public Integer evaluate(final BytesWritable serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

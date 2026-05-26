@@ -16,12 +16,10 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import java.util.Arrays;
 import java.util.List;
-
 import org.apache.datasketches.hive.common.BytesWritableHelper;
 import org.apache.datasketches.tuple.arrayofdoubles.ArrayOfDoublesSketch;
 import org.apache.datasketches.tuple.arrayofdoubles.ArrayOfDoublesSketches;
@@ -29,26 +27,16 @@ import org.apache.hadoop.hive.ql.exec.Description;
 import org.apache.hadoop.hive.ql.exec.UDF;
 import org.apache.hadoop.io.BytesWritable;
 
-@Description(
-    name = "ArrayOfDoublesSketchToEstimateAndErrorBounds",
-    value = "_FUNC_(sketch)",
-    extended = "Returns a unique count estimate and error bounds from a given ArrayOfDoublesSketch."
-    + " The result will be three double values:"
-    + " estimate of the number of unique keys, lower bound and upper bound. The bounds are given"
-    + " at 95.5% confidence.")
+@Description(name = "ArrayOfDoublesSketchToEstimateAndErrorBounds", value = "_FUNC_(sketch)", extended = "Returns a unique count estimate and error bounds from a given ArrayOfDoublesSketch." + " The result will be three double values:" + " estimate of the number of unique keys, lower bound and upper bound. The bounds are given" + " at 95.5% confidence.")
 @SuppressWarnings("deprecation")
 public class ArrayOfDoublesSketchToEstimateAndErrorBoundsUDF extends UDF {
 
-  /**
-   * Get estimate, lower and upper bounds from a given ArrayOfDoublesSketch
-   * @param serializedSketch ArrayOfDoublesSketch in as serialized binary
-   * @return estimate, lower bound and upper bound
-   */
-  public List<Double> evaluate(final BytesWritable serializedSketch) {
-    if (serializedSketch == null) { return null; }
-    final ArrayOfDoublesSketch sketch = ArrayOfDoublesSketches.wrapSketch(
-        BytesWritableHelper.wrapAsMemory(serializedSketch));
-    return Arrays.asList(sketch.getEstimate(), sketch.getLowerBound(2), sketch.getUpperBound(2));
-  }
-
+    /**
+     * Get estimate, lower and upper bounds from a given ArrayOfDoublesSketch
+     * @param serializedSketch ArrayOfDoublesSketch in as serialized binary
+     * @return estimate, lower bound and upper bound
+     */
+    public List<Double> evaluate(final BytesWritable serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

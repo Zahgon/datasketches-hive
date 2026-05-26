@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.quantiles;
 
 import org.apache.datasketches.memory.Memory;
@@ -27,42 +26,30 @@ import org.apache.hadoop.hive.ql.udf.generic.GenericUDAFEvaluator.AbstractAggreg
 
 class DoublesUnionState extends AbstractAggregationBuffer {
 
-  private DoublesUnion union;
+    private DoublesUnion union;
 
-  // initializing is needed only in the first phase (iterate)
-  void init(final int k) {
-    final DoublesUnionBuilder unionBuilder = DoublesUnion.builder();
-    if (k > 0) { unionBuilder.setMaxK(k); }
-    this.union = unionBuilder.build();
-  }
-
-  boolean isInitialized() {
-    return this.union != null;
-  }
-
-  void update(final double value) {
-    if (this.union == null) {
-      this.union = DoublesUnion.builder().build();
+    // initializing is needed only in the first phase (iterate)
+    void init(final int k) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    this.union.update(value);
-  }
 
-  void update(final Memory serializedSketch) {
-    final DoublesSketch incomingSketch = DoublesSketch.wrap(serializedSketch);
-    if (this.union == null) {
-      this.union = DoublesUnion.heapify(incomingSketch);
-    } else {
-      this.union.union(incomingSketch);
+    boolean isInitialized() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  public DoublesSketch getResult() {
-    if (this.union == null) { return null; }
-    return this.union.getResultAndReset();
-  }
+    void update(final double value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  void reset() {
-    this.union = null;
-  }
+    void update(final Memory serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public DoublesSketch getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

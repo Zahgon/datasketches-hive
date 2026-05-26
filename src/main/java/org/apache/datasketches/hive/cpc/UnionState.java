@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.cpc;
 
 import org.apache.datasketches.cpc.CpcSketch;
@@ -24,32 +23,29 @@ import org.apache.datasketches.cpc.CpcUnion;
 
 class UnionState extends State {
 
-  private CpcUnion union_;
+    private CpcUnion union_;
 
-  @Override
-  boolean isInitialized() {
-    return this.union_ != null;
-  }
+    @Override
+    boolean isInitialized() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  void init(final int lgK, final long seed) {
-    super.init(lgK, seed);
-    this.union_ = new CpcUnion(lgK, seed);
-  }
+    @Override
+    void init(final int lgK, final long seed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  void update(final CpcSketch sketch) {
-    this.union_.update(sketch);
-  }
+    void update(final CpcSketch sketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  CpcSketch getResult() {
-    if (this.union_ == null) { return null; }
-    return this.union_.getResult();
-  }
+    @Override
+    CpcSketch getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  void reset() {
-    this.union_ = null;
-  }
-
+    @Override
+    void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

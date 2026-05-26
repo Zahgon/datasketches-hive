@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.hll;
 
 import org.apache.datasketches.hll.HllSketch;
@@ -27,75 +26,34 @@ import org.apache.hadoop.hive.serde2.objectinspector.primitive.PrimitiveObjectIn
 
 class UnionState extends State {
 
-  private Union union_;
+    private Union union_;
 
-  @Override
-  boolean isInitialized() {
-    return this.union_ != null;
-  }
-
-  @Override
-  void init(final int lgK, final TgtHllType type) {
-    super.init(lgK, type);
-    this.union_ = new Union(lgK);
-  }
-
-  @Override
-  void update(final Object data, final PrimitiveObjectInspector objectInspector) {
-    switch (objectInspector.getPrimitiveCategory()) {
-      case BINARY:
-        this.union_.update(PrimitiveObjectInspectorUtils.getBinary(data, objectInspector)
-            .copyBytes());
-        return;
-      case BYTE:
-        this.union_.update(PrimitiveObjectInspectorUtils.getByte(data, objectInspector));
-        return;
-      case DOUBLE:
-        this.union_.update(PrimitiveObjectInspectorUtils.getDouble(data, objectInspector));
-        return;
-      case FLOAT:
-        this.union_.update(PrimitiveObjectInspectorUtils.getFloat(data, objectInspector));
-        return;
-      case INT:
-        this.union_.update(PrimitiveObjectInspectorUtils.getInt(data, objectInspector));
-        return;
-      case LONG:
-        this.union_.update(PrimitiveObjectInspectorUtils.getLong(data, objectInspector));
-        return;
-      case STRING:
-        // conversion to char[] avoids costly UTF-8 encoding
-        this.union_.update(PrimitiveObjectInspectorUtils.getString(data, objectInspector)
-            .toCharArray());
-        return;
-      case CHAR:
-        this.union_.update(PrimitiveObjectInspectorUtils.getHiveChar(data, objectInspector)
-            .getValue().toCharArray());
-        return;
-      case VARCHAR:
-        this.union_.update(PrimitiveObjectInspectorUtils.getHiveVarchar(data, objectInspector)
-            .getValue().toCharArray());
-        return;
-      default:
-        throw new IllegalArgumentException(
-          "Unrecongnized input data type " + data.getClass().getSimpleName() + " category "
-          + objectInspector.getPrimitiveCategory() + ", please use data of the following types: "
-          + "byte, double, float, int, long, char, varchar or string.");
+    @Override
+    boolean isInitialized() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  void update(final HllSketch sketch) {
-    this.union_.update(sketch);
-  }
+    @Override
+    void init(final int lgK, final TgtHllType type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  HllSketch getResult() {
-    if (this.union_ == null) { return null; }
-    return this.union_.getResult(getType());
-  }
+    @Override
+    void update(final Object data, final PrimitiveObjectInspector objectInspector) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  void reset() {
-    this.union_ = null;
-  }
+    void update(final HllSketch sketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    HllSketch getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

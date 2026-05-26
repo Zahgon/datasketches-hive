@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import org.apache.datasketches.tuple.Sketch;
@@ -25,18 +24,17 @@ import org.apache.hadoop.hive.ql.udf.generic.GenericUDAFEvaluator.AbstractAggreg
 
 abstract class State<S extends Summary> extends AbstractAggregationBuffer {
 
-  private int nominalNumEntries_;
+    private int nominalNumEntries_;
 
-  void init(final int nominalNumEntries) {
-    this.nominalNumEntries_ = nominalNumEntries;
-  }
+    void init(final int nominalNumEntries) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  int getNominalNumEntries() {
-    return this.nominalNumEntries_;
-  }
+    int getNominalNumEntries() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  abstract Sketch<S> getResult();
+    abstract Sketch<S> getResult();
 
-  abstract void reset();
-
+    abstract void reset();
 }

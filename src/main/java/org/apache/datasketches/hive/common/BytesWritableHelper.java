@@ -16,11 +16,9 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.common;
 
 import java.nio.ByteOrder;
-
 import org.apache.datasketches.memory.Memory;
 import org.apache.hadoop.io.BytesWritable;
 
@@ -28,12 +26,13 @@ import org.apache.hadoop.io.BytesWritable;
  * Provides a helper class to simplify frequent operations on BytesWritable.
  */
 public class BytesWritableHelper {
+
     /**
      * Wraps BytesWritable with a read-only Memory interface, without copying the underlying data.
      * @param bw Input BytesWritable object
      * @return Read-only Memory wrapping the input BytesWritable
      */
     public static Memory wrapAsMemory(final BytesWritable bw) {
-        return Memory.wrap(bw.getBytes(), 0, bw.getLength(), ByteOrder.nativeOrder());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

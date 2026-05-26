@@ -16,13 +16,10 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.cpc;
 
 import static org.apache.datasketches.thetacommon.ThetaUtil.DEFAULT_UPDATE_SEED;
-
 import java.util.Arrays;
-
 import org.apache.hadoop.hive.ql.exec.Description;
 import org.apache.hadoop.hive.ql.exec.UDFArgumentException;
 import org.apache.hadoop.hive.ql.exec.UDFArgumentTypeException;
@@ -48,89 +45,44 @@ import org.apache.hadoop.hive.serde2.objectinspector.primitive.PrimitiveObjectIn
  * encoding for cross-platform compatibility, it is recommended that these values be encoded prior
  * to being submitted and then typed as a BINARY byte[].</p>
  */
-@Description(
-    name = "dataToSketch",
-    value = "_FUNC_(expr, lgK, seed) - "
-        + "Compute a sketch on data 'expr' with given parameters lgK and target type",
-    extended = "Example:\n"
-    + "> SELECT dataToSketch(val, 12) FROM src;\n"
-    + "The return value is a binary blob that can be operated on by other sketch related functions."
-    + " The lgK parameter controls the sketch size and relative error expected from the sketch."
-    + " It is optional and must be from 4 to 26. The default is 11, which is expected to yield errors"
-    + " of roughly +-1.5% in the estimation of uniques with 95% confidence."
-    + " The seed parameter is optional")
+@Description(name = "dataToSketch", value = "_FUNC_(expr, lgK, seed) - " + "Compute a sketch on data 'expr' with given parameters lgK and target type", extended = "Example:\n" + "> SELECT dataToSketch(val, 12) FROM src;\n" + "The return value is a binary blob that can be operated on by other sketch related functions." + " The lgK parameter controls the sketch size and relative error expected from the sketch." + " It is optional and must be from 4 to 26. The default is 11, which is expected to yield errors" + " of roughly +-1.5% in the estimation of uniques with 95% confidence." + " The seed parameter is optional")
 @SuppressWarnings("deprecation")
 public class DataToSketchUDAF extends AbstractGenericUDAFResolver {
 
-  /**
-   * Performs argument number and type validation. DataToSketch expects
-   * to receive between one and three arguments.
-   * <ul>
-   * <li>The first (required) is the value to add to the sketch and must be a primitive.</li>
-   *
-   * <li>The second (optional) is the lgK from 4 to 21 (default 11).
-   * This must be an integral value and must be constant.</li>
-   *
-   * <li>The third (optional) is the update seed.
-   * </ul>
-   *
-   * @see org.apache.hadoop.hive.ql.udf.generic.AbstractGenericUDAFResolver
-   * #getEvaluator(org.apache.hadoop.hive.ql.udf.generic.GenericUDAFParameterInfo)
-   *
-   * @param info Parameter info to validate
-   * @return The GenericUDAFEvaluator that should be used to calculate the function.
-   */
-  @SuppressWarnings("javadoc")
-  @Override
-  public GenericUDAFEvaluator getEvaluator(final GenericUDAFParameterInfo info) throws SemanticException {
-    final ObjectInspector[] inspectors = info.getParameterObjectInspectors();
-
-    // Validate the correct number of parameters
-    if (inspectors.length < 1) {
-      throw new UDFArgumentException("Please specify at least 1 argument");
-    }
-
-    if (inspectors.length > 3) {
-      throw new UDFArgumentException("Please specify no more than 3 arguments");
-    }
-
-    // Validate first parameter type
-    ObjectInspectorValidator.validateCategoryPrimitive(inspectors[0], 0);
-
-    // Validate second argument if present
-    if (inspectors.length > 1) {
-      ObjectInspectorValidator.validateIntegralParameter(inspectors[1], 1);
-      if (!ObjectInspectorUtils.isConstantObjectInspector(inspectors[1])) {
-        throw new UDFArgumentTypeException(1, "The second argument must be a constant");
-      }
-    }
-
-    // Validate third argument if present
-    if (inspectors.length > 2) {
-      ObjectInspectorValidator.validateIntegralParameter(inspectors[2], 2);
-      if (!ObjectInspectorUtils.isConstantObjectInspector(inspectors[2])) {
-        throw new UDFArgumentTypeException(2, "The third argument must be a constant");
-      }
-    }
-
-    return new DataToSketchEvaluator();
-  }
-
-  public static class DataToSketchEvaluator extends SketchEvaluator {
-
-    private Mode mode_;
-
+    /**
+     * Performs argument number and type validation. DataToSketch expects
+     * to receive between one and three arguments.
+     * <ul>
+     * <li>The first (required) is the value to add to the sketch and must be a primitive.</li>
+     *
+     * <li>The second (optional) is the lgK from 4 to 21 (default 11).
+     * This must be an integral value and must be constant.</li>
+     *
+     * <li>The third (optional) is the update seed.
+     * </ul>
+     *
+     * @see org.apache.hadoop.hive.ql.udf.generic.AbstractGenericUDAFResolver
+     * #getEvaluator(org.apache.hadoop.hive.ql.udf.generic.GenericUDAFParameterInfo)
+     *
+     * @param info Parameter info to validate
+     * @return The GenericUDAFEvaluator that should be used to calculate the function.
+     */
+    @SuppressWarnings("javadoc")
     @Override
-    public AggregationBuffer getNewAggregationBuffer() throws HiveException {
-      // Different State is used for the iterate phase and the merge phase.
-      // SketchState is more space-efficient, so let's use SketchState if possible.
-      if (this.mode_ == Mode.PARTIAL1 || this.mode_ == Mode.COMPLETE) { // iterate() will be used
-        return new SketchState();
-      }
-      return new UnionState();
+    public GenericUDAFEvaluator getEvaluator(final GenericUDAFParameterInfo info) throws SemanticException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /*
+    public static class DataToSketchEvaluator extends SketchEvaluator {
+
+        private Mode mode_;
+
+        @Override
+        public AggregationBuffer getNewAggregationBuffer() throws HiveException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /*
      * (non-Javadoc)
      *
      * @see
@@ -138,40 +90,12 @@ public class DataToSketchUDAF extends AbstractGenericUDAFResolver {
      * .hadoop.hive.ql.udf.generic.GenericUDAFEvaluator.Mode,
      * org.apache.hadoop.hive.serde2.objectinspector.ObjectInspector[])
      */
-    @Override
-    public ObjectInspector init(final Mode mode, final ObjectInspector[] parameters) throws HiveException {
-      super.init(mode, parameters);
-      this.mode_ = mode;
-      if (mode == Mode.PARTIAL1 || mode == Mode.COMPLETE) {
-        // input is original data
-        this.inputInspector_ = (PrimitiveObjectInspector) parameters[0];
-        if (parameters.length > 1) {
-          this.lgKInspector_ = (PrimitiveObjectInspector) parameters[1];
+        @Override
+        public ObjectInspector init(final Mode mode, final ObjectInspector[] parameters) throws HiveException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        if (parameters.length > 2) {
-          this.seedInspector_ = (PrimitiveObjectInspector) parameters[2];
-        }
-      } else {
-        // input for PARTIAL2 and FINAL is the output from PARTIAL1
-        this.intermediateInspector_ = (StructObjectInspector) parameters[0];
-      }
 
-      if (mode == Mode.PARTIAL1 || mode == Mode.PARTIAL2) {
-        // intermediate results need to include the lgK and the target HLL type
-        return ObjectInspectorFactory.getStandardStructObjectInspector(
-          Arrays.asList(LG_K_FIELD, SEED_FIELD, SKETCH_FIELD),
-          Arrays.asList(
-            PrimitiveObjectInspectorFactory.getPrimitiveWritableObjectInspector(PrimitiveCategory.INT),
-            PrimitiveObjectInspectorFactory.getPrimitiveWritableObjectInspector(PrimitiveCategory.LONG),
-            PrimitiveObjectInspectorFactory.getPrimitiveWritableObjectInspector(PrimitiveCategory.BINARY)
-          )
-        );
-      }
-      // final results include just the sketch
-      return PrimitiveObjectInspectorFactory.getPrimitiveWritableObjectInspector(PrimitiveCategory.BINARY);
-    }
-
-    /*
+        /*
      * (non-Javadoc)
      *
      * @see
@@ -180,29 +104,21 @@ public class DataToSketchUDAF extends AbstractGenericUDAFResolver {
      * .hadoop.hive.ql.udf.generic.GenericUDAFEvaluator.AggregationBuffer,
      * java.lang.Object[])
      */
-    @Override
-    public void iterate(final AggregationBuffer agg,
-        final Object[] parameters) throws HiveException {
-      if (parameters[0] == null) { return; }
-      final SketchState state = (SketchState) agg;
-      if (!state.isInitialized()) {
-        initializeState(state, parameters);
-      }
-      state.update(parameters[0], this.inputInspector_);
+        @Override
+        public void iterate(final AggregationBuffer agg, final Object[] parameters) throws HiveException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        private void initializeState(final State state, final Object[] parameters) {
+            int lgK = DEFAULT_LG_K;
+            if (this.lgKInspector_ != null) {
+                lgK = PrimitiveObjectInspectorUtils.getInt(parameters[1], this.lgKInspector_);
+            }
+            long seed = DEFAULT_UPDATE_SEED;
+            if (this.seedInspector_ != null) {
+                seed = PrimitiveObjectInspectorUtils.getLong(parameters[2], this.seedInspector_);
+            }
+            state.init(lgK, seed);
+        }
     }
-
-    private void initializeState(final State state, final Object[] parameters) {
-      int lgK = DEFAULT_LG_K;
-      if (this.lgKInspector_ != null) {
-        lgK = PrimitiveObjectInspectorUtils.getInt(parameters[1], this.lgKInspector_);
-      }
-      long seed = DEFAULT_UPDATE_SEED;
-      if (this.seedInspector_ != null) {
-        seed = PrimitiveObjectInspectorUtils.getLong(parameters[2], this.seedInspector_);
-      }
-      state.init(lgK, seed);
-    }
-
-  }
-
 }

@@ -16,13 +16,10 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import static org.apache.datasketches.thetacommon.ThetaUtil.DEFAULT_NOMINAL_ENTRIES;
-
 import java.util.Arrays;
-
 import org.apache.datasketches.memory.Memory;
 import org.apache.datasketches.tuple.Sketches;
 import org.apache.datasketches.tuple.Summary;
@@ -46,101 +43,47 @@ import org.apache.hadoop.hive.serde2.objectinspector.primitive.PrimitiveObjectIn
 @SuppressWarnings("deprecation")
 public abstract class UnionSketchUDAF extends AbstractGenericUDAFResolver {
 
-  @Override
-  public GenericUDAFEvaluator getEvaluator(final GenericUDAFParameterInfo info) throws SemanticException {
-    final ObjectInspector[] inspectors = info.getParameterObjectInspectors();
-
-    if (inspectors.length < 1) {
-      throw new UDFArgumentException("Expected at least 1 argument");
-    }
-    ObjectInspectorValidator.validateGivenPrimitiveCategory(inspectors[0], 0, PrimitiveCategory.BINARY);
-
-    // nominal number of entries
-    if (inspectors.length > 1) {
-      ObjectInspectorValidator.validateIntegralParameter(inspectors[1], 1);
-    }
-
-    checkExtraArguments(inspectors);
-
-    return createEvaluator();
-  }
-
-  /**
-   * Override this if your UDF has more arguments
-   * @param inspectors array of inspectors
-   * @throws SemanticException if anything is wrong
-   */
-  protected void checkExtraArguments(final ObjectInspector[] inspectors) throws SemanticException {
-    if (inspectors.length > 2) {
-      throw new UDFArgumentException("Expected no more than 2 arguments");
-    }
-  }
-
-  /**
-   * This is needed because a concrete UDAF is going to have its own concrete evaluator static inner class.
-   * @return an instance of evaluator
-   */
-  public abstract GenericUDAFEvaluator createEvaluator();
-
-  public static abstract class UnionSketchEvaluator<S extends Summary> extends SketchEvaluator<S> {
-
-    private PrimitiveObjectInspector sketchInspector_;
-
     @Override
-    public ObjectInspector init(final Mode mode, final ObjectInspector[] inspectors) throws HiveException {
-      super.init(mode, inspectors);
-      if ((mode == Mode.PARTIAL1) || (mode == Mode.COMPLETE)) {
-        // input is original data
-        this.sketchInspector_ = (PrimitiveObjectInspector) inspectors[0];
-        if (inspectors.length > 1) {
-          this.nominalNumEntriesInspector_ = (PrimitiveObjectInspector) inspectors[1];
+    public GenericUDAFEvaluator getEvaluator(final GenericUDAFParameterInfo info) throws SemanticException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Override this if your UDF has more arguments
+     * @param inspectors array of inspectors
+     * @throws SemanticException if anything is wrong
+     */
+    protected void checkExtraArguments(final ObjectInspector[] inspectors) throws SemanticException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * This is needed because a concrete UDAF is going to have its own concrete evaluator static inner class.
+     * @return an instance of evaluator
+     */
+    public abstract GenericUDAFEvaluator createEvaluator();
+
+    public static abstract class UnionSketchEvaluator<S extends Summary> extends SketchEvaluator<S> {
+
+        private PrimitiveObjectInspector sketchInspector_;
+
+        @Override
+        public ObjectInspector init(final Mode mode, final ObjectInspector[] inspectors) throws HiveException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-      } else {
-        // input for PARTIAL2 and FINAL is the output from PARTIAL1
-        this.intermediateInspector_ = (StructObjectInspector) inspectors[0];
-      }
 
-      if ((mode == Mode.PARTIAL1) || (mode == Mode.PARTIAL2)) {
-        // intermediate results need to include the the nominal number of entries
-        return ObjectInspectorFactory.getStandardStructObjectInspector(
-          Arrays.asList(NOMINAL_NUM_ENTRIES_FIELD, SKETCH_FIELD),
-          Arrays.asList(
-            PrimitiveObjectInspectorFactory.getPrimitiveWritableObjectInspector(PrimitiveCategory.INT),
-            PrimitiveObjectInspectorFactory.getPrimitiveWritableObjectInspector(PrimitiveCategory.BINARY)
-          )
-        );
-      }
-      // final results include just the sketch
-      return PrimitiveObjectInspectorFactory.getPrimitiveWritableObjectInspector(PrimitiveCategory.BINARY);
+        @Override
+        public void iterate(final AggregationBuffer buf, final Object[] data) throws HiveException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        protected void initializeState(final UnionState<S> state, final Object[] data) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public AggregationBuffer getNewAggregationBuffer() throws HiveException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-
-    @Override
-    public void iterate(final AggregationBuffer buf, final Object[] data)
-        throws HiveException {
-      if (data[0] == null) { return; }
-      @SuppressWarnings("unchecked")
-      final UnionState<S> state = (UnionState<S>) buf;
-      if (!state.isInitialized()) {
-        initializeState(state, data);
-      }
-      final byte[] serializedSketch = (byte[]) this.sketchInspector_.getPrimitiveJavaObject(data[0]);
-      if (serializedSketch == null) { return; }
-      state.update(Sketches.heapifySketch(Memory.wrap(serializedSketch), getSummaryDeserializer()));
-    }
-
-    protected void initializeState(final UnionState<S> state, final Object[] data) {
-      int nominalNumEntries = DEFAULT_NOMINAL_ENTRIES;
-      if (this.nominalNumEntriesInspector_ != null) {
-        nominalNumEntries = PrimitiveObjectInspectorUtils.getInt(data[1], this.nominalNumEntriesInspector_);
-      }
-      state.init(nominalNumEntries, getSummarySetOperationsForIterate(data));
-    }
-
-    @Override
-    public AggregationBuffer getNewAggregationBuffer() throws HiveException {
-      return new UnionState<S>();
-    }
-
-  }
-
 }

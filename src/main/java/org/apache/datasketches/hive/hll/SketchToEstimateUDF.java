@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.hll;
 
 import org.apache.datasketches.hive.common.BytesWritableHelper;
@@ -25,23 +24,16 @@ import org.apache.hadoop.hive.ql.exec.Description;
 import org.apache.hadoop.hive.ql.exec.UDF;
 import org.apache.hadoop.io.BytesWritable;
 
-@Description(
-    name = "SketchToEstimate",
-    value = "_FUNC_(sketch)",
-    extended = "Returns an estimate of unique count from a given HllSketch."
-    + " The result is a double value.")
+@Description(name = "SketchToEstimate", value = "_FUNC_(sketch)", extended = "Returns an estimate of unique count from a given HllSketch." + " The result is a double value.")
 @SuppressWarnings("deprecation")
 public class SketchToEstimateUDF extends UDF {
 
-  /**
-   * Get an estimate from a given HllSketch
-   * @param serializedSketch HllSketch in a serialized binary form
-   * @return estimate of unique count
-   */
-  public Double evaluate(final BytesWritable serializedSketch) {
-    if (serializedSketch == null) { return null; }
-    final HllSketch sketch = HllSketch.wrap(BytesWritableHelper.wrapAsMemory(serializedSketch));
-    return sketch.getEstimate();
-  }
-
+    /**
+     * Get an estimate from a given HllSketch
+     * @param serializedSketch HllSketch in a serialized binary form
+     * @return estimate of unique count
+     */
+    public Double evaluate(final BytesWritable serializedSketch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

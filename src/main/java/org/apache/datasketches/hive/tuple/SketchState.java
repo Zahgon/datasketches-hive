@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.tuple;
 
 import org.apache.datasketches.tuple.Sketch;
@@ -29,62 +28,27 @@ import org.apache.hadoop.hive.serde2.objectinspector.primitive.PrimitiveObjectIn
 
 class SketchState<U, S extends UpdatableSummary<U>> extends State<S> {
 
-  private UpdatableSketch<U, S> sketch_;
+    private UpdatableSketch<U, S> sketch_;
 
-  boolean isInitialized() {
-    return this.sketch_ != null;
-  }
-
-  void init(final int nominalNumEntries, final float samplingProbability,
-      final SummaryFactory<S> summaryFactory) {
-    super.init(nominalNumEntries);
-    this.sketch_ = new UpdatableSketchBuilder<>(summaryFactory).setNominalEntries(nominalNumEntries)
-        .setSamplingProbability(samplingProbability).build();
-  }
-
-  void update(final Object data, final PrimitiveObjectInspector keyObjectInspector, final U value) {
-    switch (keyObjectInspector.getPrimitiveCategory()) {
-    case BINARY:
-      this.sketch_.update(
-          PrimitiveObjectInspectorUtils.getBinary(data, keyObjectInspector).copyBytes(), value);
-      return;
-    case BYTE:
-      this.sketch_.update(PrimitiveObjectInspectorUtils.getByte(data, keyObjectInspector), value);
-      return;
-    case DOUBLE:
-      this.sketch_.update(PrimitiveObjectInspectorUtils.getDouble(data, keyObjectInspector), value);
-      return;
-    case FLOAT:
-      this.sketch_.update(PrimitiveObjectInspectorUtils.getFloat(data, keyObjectInspector), value);
-      return;
-    case INT:
-      this.sketch_.update(PrimitiveObjectInspectorUtils.getInt(data, keyObjectInspector), value);
-      return;
-    case LONG:
-      this.sketch_.update(PrimitiveObjectInspectorUtils.getLong(data, keyObjectInspector), value);
-      return;
-    case STRING:
-      this.sketch_.update(PrimitiveObjectInspectorUtils.getString(data, keyObjectInspector), value);
-      return;
-    default:
-      throw new IllegalArgumentException(
-          "Unrecongnized input data type, please use data of type: "
-      + "byte, double, float, int, long, or string only.");
+    boolean isInitialized() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  @Override
-  Sketch<S> getResult() {
-    if (this.sketch_ == null) { return null; }
-    // assumes that it is called once at the end of processing
-    // since trimming to nominal number of entries is expensive
-    this.sketch_.trim();
-    return this.sketch_.compact();
-  }
+    void init(final int nominalNumEntries, final float samplingProbability, final SummaryFactory<S> summaryFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  void reset() {
-    this.sketch_ = null;
-  }
+    void update(final Object data, final PrimitiveObjectInspector keyObjectInspector, final U value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    Sketch<S> getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

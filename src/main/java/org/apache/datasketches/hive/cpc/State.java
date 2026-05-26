@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.datasketches.hive.cpc;
 
 import org.apache.datasketches.cpc.CpcSketch;
@@ -24,26 +23,25 @@ import org.apache.hadoop.hive.ql.udf.generic.GenericUDAFEvaluator.AbstractAggreg
 
 abstract class State extends AbstractAggregationBuffer {
 
-  private int lgK_;
-  private long seed_;
+    private int lgK_;
 
-  void init(final int lgK, final long seed) {
-    this.lgK_ = lgK;
-    this.seed_ = seed;
-  }
+    private long seed_;
 
-  int getLgK() {
-    return this.lgK_;
-  }
+    void init(final int lgK, final long seed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  long getSeed() {
-    return this.seed_;
-  }
+    int getLgK() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  abstract boolean isInitialized();
+    long getSeed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  abstract CpcSketch getResult();
+    abstract boolean isInitialized();
 
-  abstract void reset();
+    abstract CpcSketch getResult();
 
+    abstract void reset();
 }
